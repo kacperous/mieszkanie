@@ -1,0 +1,83 @@
+@page { size: A4; margin: 12mm 13mm; }
+:root {
+  --orzech: #5b3a26;
+  --zielen: #2f4b3c;
+  --krem: #f3ece0;
+  --mosiadz: #a8802f;
+  --tusz: #2a2420;
+  --szary: #6f665e;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: 'Ubuntu Sans', 'Noto Sans', sans-serif;
+  font-size: 9.6pt;
+  line-height: 1.42;
+  color: var(--tusz);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+a { color: var(--zielen); text-decoration: none; }
+h1, h2, h3 { font-family: 'Noto Serif Display', 'Noto Serif', serif; font-weight: 400; color: var(--orzech); margin: 0; }
+h2 { font-size: 20pt; margin: 0 0 3mm; }
+h3 { font-size: 13pt; margin: 5mm 0 2mm; color: var(--zielen); }
+p { margin: 0 0 2.6mm; }
+small { color: var(--szary); font-size: 7.8pt; }
+
+.strona { height: 271mm; overflow: hidden; break-after: page; position: relative; }
+
+.okladka { display: flex; flex-direction: column; gap: 5mm; }
+.okladka .kicker { text-transform: uppercase; letter-spacing: .18em; font-size: 8pt; color: var(--mosiadz); margin-bottom: 2mm; }
+.okladka h1 { font-size: 44pt; line-height: 1.0; }
+.okladka h1 em { color: var(--zielen); }
+.okladka .lead { font-size: 11pt; max-width: 150mm; color: var(--szary); margin-top: 3mm; }
+.okladka .hero { width: 100%; height: 112mm; object-fit: cover; border-radius: 2mm; }
+.liczby { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; }
+.liczby div { background: var(--krem); border-radius: 2mm; padding: 3mm 3.5mm; }
+.liczby b { display: block; font-family: 'Noto Serif Display', serif; font-weight: 400; font-size: 17pt; color: var(--orzech); }
+.liczby span { font-size: 7.8pt; color: var(--szary); line-height: 1.3; display: block; }
+.paleta { display: flex; gap: 4mm; flex-wrap: wrap; font-size: 7.8pt; color: var(--szary); }
+.paleta .sw { display: flex; align-items: center; gap: 1.6mm; }
+.paleta i { width: 5mm; height: 5mm; border-radius: 50%; display: inline-block; border: .2mm solid #0002; }
+.spis { columns: 3; margin: 0; padding-left: 5mm; font-size: 9pt; color: var(--orzech); }
+
+.render { display: flex; flex-direction: column; justify-content: space-between; }
+.render figure { margin: 0; }
+.render img { width: 100%; display: block; border-radius: 1.5mm; }
+.render figcaption { font-size: 8.6pt; color: var(--szary); padding: 1.6mm 0 0; }
+.render.para figure img { height: 123mm; object-fit: cover; }
+.render.siatka { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 6mm 4mm; }
+.render.siatka figure { display: flex; flex-direction: column; min-height: 0; }
+.render.siatka img { flex: 1; min-height: 0; object-fit: contain; background: #efeeec; }
+
+.plan { display: flex; flex-direction: column; }
+.plan img { flex: 1; min-height: 0; width: 100%; object-fit: contain; }
+
+.tab { width: 100%; border-collapse: collapse; margin: 1mm 0 4mm; font-size: 8.8pt; }
+.tab th { text-align: left; font-weight: 500; color: var(--szary); font-size: 7.6pt; text-transform: uppercase; letter-spacing: .06em; border-bottom: .3mm solid var(--orzech); padding: 1.4mm 2mm; }
+.tab td { border-bottom: .2mm solid #e4dccf; padding: 1.5mm 2mm; vertical-align: top; }
+.tab .r, .tab th.r { text-align: right; }
+.tab tr.wyb td { background: var(--krem); font-weight: 600; color: var(--zielen); }
+.wniosek { background: var(--krem); border-left: 1.2mm solid var(--zielen); padding: 2.5mm 3.5mm; margin-bottom: 7mm; }
+
+.dzial { font-size: 26pt; margin-bottom: 2mm; }
+.produkty h2.pokoj { font-size: 15pt; margin: 4mm 0 2.5mm; padding-bottom: 1mm; border-bottom: .3mm solid var(--krem); break-after: avoid; }
+.karty { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3.5mm; }
+.karta { break-inside: avoid; border: .2mm solid #e4dccf; border-radius: 1.5mm; padding: 1.6mm; display: flex; flex-direction: column; gap: 1mm; }
+.karta img { width: 100%; height: 33mm; object-fit: cover; object-position: top; display: block; border-radius: 1mm; }
+.karta .brak { height: 33mm; background: var(--krem); display: flex; align-items: center; justify-content: center; color: var(--szary); font-size: 8pt; border-radius: 1mm; }
+.karta .opis { font-size: 8.4pt; line-height: 1.3; min-height: 2.6em; }
+.karta .id { color: var(--mosiadz); font-weight: 600; margin-right: .6mm; }
+.karta .meta { display: flex; flex-wrap: wrap; gap: 1mm 2.5mm; font-size: 7.6pt; color: var(--szary); }
+.karta .cena { color: var(--orzech); font-weight: 600; font-size: 8.4pt; }
+.karta .link { font-size: 7.4pt; margin-top: auto; }
+
+.budzet tr.suma td { font-weight: 700; color: var(--orzech); border-top: .4mm solid var(--orzech); border-bottom: none; font-size: 10.5pt; }
+.drobne { font-size: 8.2pt; color: var(--szary); }
+.uwagi { padding-left: 4.5mm; margin: 0; font-size: 8.8pt; }
+.uwagi li { margin-bottom: 1.8mm; }
+.firmy td { font-size: 8.2pt; padding: 1.1mm 1.6mm; }
+.firmy tr.kat td { font-family: 'Noto Serif Display', serif; color: var(--zielen); font-size: 11pt; border-bottom: .3mm solid var(--zielen); padding-top: 3mm; }
+.nw { white-space: nowrap; }
+.produkty { break-after: page; }
+.karta .tag { display: inline-block; margin-left: 1.2mm; padding: 0 1.4mm; border-radius: 1mm; background: var(--krem); color: var(--mosiadz); font-size: 6.8pt; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; vertical-align: 1px; }

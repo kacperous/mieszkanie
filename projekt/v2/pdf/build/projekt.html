@@ -1,0 +1,503 @@
+<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><title>Mieszkanie – projekt</title><style>@page { size: A4; margin: 12mm 13mm; }
+:root {
+  --orzech: #5b3a26;
+  --zielen: #2f4b3c;
+  --krem: #f3ece0;
+  --mosiadz: #a8802f;
+  --tusz: #2a2420;
+  --szary: #6f665e;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: 'Ubuntu Sans', 'Noto Sans', sans-serif;
+  font-size: 9.6pt;
+  line-height: 1.42;
+  color: var(--tusz);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+a { color: var(--zielen); text-decoration: none; }
+h1, h2, h3 { font-family: 'Noto Serif Display', 'Noto Serif', serif; font-weight: 400; color: var(--orzech); margin: 0; }
+h2 { font-size: 20pt; margin: 0 0 3mm; }
+h3 { font-size: 13pt; margin: 5mm 0 2mm; color: var(--zielen); }
+p { margin: 0 0 2.6mm; }
+small { color: var(--szary); font-size: 7.8pt; }
+
+.strona { height: 271mm; overflow: hidden; break-after: page; position: relative; }
+
+.okladka { display: flex; flex-direction: column; gap: 5mm; }
+.okladka .kicker { text-transform: uppercase; letter-spacing: .18em; font-size: 8pt; color: var(--mosiadz); margin-bottom: 2mm; }
+.okladka h1 { font-size: 44pt; line-height: 1.0; }
+.okladka h1 em { color: var(--zielen); }
+.okladka .lead { font-size: 11pt; max-width: 150mm; color: var(--szary); margin-top: 3mm; }
+.okladka .hero { width: 100%; height: 112mm; object-fit: cover; border-radius: 2mm; }
+.liczby { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; }
+.liczby div { background: var(--krem); border-radius: 2mm; padding: 3mm 3.5mm; }
+.liczby b { display: block; font-family: 'Noto Serif Display', serif; font-weight: 400; font-size: 17pt; color: var(--orzech); }
+.liczby span { font-size: 7.8pt; color: var(--szary); line-height: 1.3; display: block; }
+.paleta { display: flex; gap: 4mm; flex-wrap: wrap; font-size: 7.8pt; color: var(--szary); }
+.paleta .sw { display: flex; align-items: center; gap: 1.6mm; }
+.paleta i { width: 5mm; height: 5mm; border-radius: 50%; display: inline-block; border: .2mm solid #0002; }
+.spis { columns: 3; margin: 0; padding-left: 5mm; font-size: 9pt; color: var(--orzech); }
+
+.render { display: flex; flex-direction: column; justify-content: space-between; }
+.render figure { margin: 0; }
+.render img { width: 100%; display: block; border-radius: 1.5mm; }
+.render figcaption { font-size: 8.6pt; color: var(--szary); padding: 1.6mm 0 0; }
+.render.para figure img { height: 123mm; object-fit: cover; }
+.render.siatka { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 6mm 4mm; }
+.render.siatka figure { display: flex; flex-direction: column; min-height: 0; }
+.render.siatka img { flex: 1; min-height: 0; object-fit: contain; background: #efeeec; }
+
+.plan { display: flex; flex-direction: column; }
+.plan img { flex: 1; min-height: 0; width: 100%; object-fit: contain; }
+
+.tab { width: 100%; border-collapse: collapse; margin: 1mm 0 4mm; font-size: 8.8pt; }
+.tab th { text-align: left; font-weight: 500; color: var(--szary); font-size: 7.6pt; text-transform: uppercase; letter-spacing: .06em; border-bottom: .3mm solid var(--orzech); padding: 1.4mm 2mm; }
+.tab td { border-bottom: .2mm solid #e4dccf; padding: 1.5mm 2mm; vertical-align: top; }
+.tab .r, .tab th.r { text-align: right; }
+.tab tr.wyb td { background: var(--krem); font-weight: 600; color: var(--zielen); }
+.wniosek { background: var(--krem); border-left: 1.2mm solid var(--zielen); padding: 2.5mm 3.5mm; margin-bottom: 7mm; }
+
+.dzial { font-size: 26pt; margin-bottom: 2mm; }
+.produkty h2.pokoj { font-size: 15pt; margin: 4mm 0 2.5mm; padding-bottom: 1mm; border-bottom: .3mm solid var(--krem); break-after: avoid; }
+.karty { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3.5mm; }
+.karta { break-inside: avoid; border: .2mm solid #e4dccf; border-radius: 1.5mm; padding: 1.6mm; display: flex; flex-direction: column; gap: 1mm; }
+.karta img { width: 100%; height: 33mm; object-fit: cover; object-position: top; display: block; border-radius: 1mm; }
+.karta .brak { height: 33mm; background: var(--krem); display: flex; align-items: center; justify-content: center; color: var(--szary); font-size: 8pt; border-radius: 1mm; }
+.karta .opis { font-size: 8.4pt; line-height: 1.3; min-height: 2.6em; }
+.karta .id { color: var(--mosiadz); font-weight: 600; margin-right: .6mm; }
+.karta .meta { display: flex; flex-wrap: wrap; gap: 1mm 2.5mm; font-size: 7.6pt; color: var(--szary); }
+.karta .cena { color: var(--orzech); font-weight: 600; font-size: 8.4pt; }
+.karta .link { font-size: 7.4pt; margin-top: auto; }
+
+.budzet tr.suma td { font-weight: 700; color: var(--orzech); border-top: .4mm solid var(--orzech); border-bottom: none; font-size: 10.5pt; }
+.drobne { font-size: 8.2pt; color: var(--szary); }
+.uwagi { padding-left: 4.5mm; margin: 0; font-size: 8.8pt; }
+.uwagi li { margin-bottom: 1.8mm; }
+.firmy td { font-size: 8.2pt; padding: 1.1mm 1.6mm; }
+.firmy tr.kat td { font-family: 'Noto Serif Display', serif; color: var(--zielen); font-size: 11pt; border-bottom: .3mm solid var(--zielen); padding-top: 3mm; }
+.nw { white-space: nowrap; }
+.produkty { break-after: page; }
+.karta .tag { display: inline-block; margin-left: 1.2mm; padding: 0 1.4mm; border-radius: 1mm; background: var(--krem); color: var(--mosiadz); font-size: 6.8pt; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; vertical-align: 1px; }
+</style></head><body>
+<section class="strona okladka">
+  <div class="tyt">
+    <p class="kicker">Projekt wnętrza · Łódź · 10.12.2026</p>
+    <h1>Mieszkanie<br><em>mid-century</em></h1>
+    <p class="lead">Orzech, kremowa sofa, zielony welur, pasiasty dywan, mosiężne kule i lampiony,
+    jodełka na podłodze. Wszystko w projekcie to istniejące produkty z polskich sklepów – z linkiem i ceną.</p>
+  </div>
+  <img class="hero" src="02_salon_od_balkonu.jpg">
+  <div class="liczby">
+    <div><b>48 805 zł</b><span>meble i materiały<br>+ 20 194 zł RTV/AGD</span></div>
+    <div><b>71</b><span>pozycji ze sklepów<br>IKEA, BRW, Castorama…</span></div>
+    <div><b>55″</b><span>telewizor przy ~1,9 m<br>od oczu na sofie</span></div>
+    <div><b>~52 m²</b><span>podłogi w jodełkę<br>(46 m² + zapas)</span></div>
+  </div>
+  <div class="paleta"><div class="sw"><i style="background:#5b3a26"></i>orzech</div><div class="sw"><i style="background:#efe6d6"></i>krem</div><div class="sw"><i style="background:#2f4b3c"></i>butelkowa zieleń</div><div class="sw"><i style="background:#d8c6a6"></i>trawertyn</div><div class="sw"><i style="background:#b88a3b"></i>mosiądz</div><div class="sw"><i style="background:#1d1d1b"></i>czerń pasów</div></div>
+  <ol class="spis">
+    <li>Wizualizacje wnętrz</li><li>Przekroje 3D i rzuty</li><li>Telewizor i podłoga</li>
+    <li>Lista zakupów ze zrzutami</li><li>Budżet</li><li>Fachowcy w Łodzi</li>
+  </ol>
+</section><section class="strona render para"><figure><img src="01_salon_od_kuchni.jpg"><figcaption>Salon widziany od kuchni: sofa przed grzejnikiem, lamele orzechowe za TV</figcaption></figure><figure><img src="02_salon_od_balkonu.jpg"><figcaption>Salon od balkonu: TV 55″ na lamelach, szafka RTV, jadalnia w tle</figcaption></figure></section><section class="strona render para"><figure><img src="03_jadalnia_salon.jpg"><figcaption>Półwysep: blat jak w kuchni, od kuchni szafka, od salonu lamele orzech, 2 hokery, lampion</figcaption></figure><figure><img src="04_kuchnia.jpg"><figcaption>Kuchnia: METOD do sufitu, fronty orzech, marmur; nad zlewem górny moduł z plecionką (przewiew do kratki)</figcaption></figure></section><section class="strona render para"><figure><img src="05_przedpokoj.jpg"><figcaption>Przedpokój: szafa PAX 75 z lustrem w narożniku, obok ławka na buty i wieszak, szafka STÄLL</figcaption></figure><figure><img src="06_sypialnia.jpg"><figcaption>Sypialnia: łóżko IDANÄS 160, projektor na półce nad zagłówkiem</figcaption></figure></section><section class="strona render para"><figure><img src="07_sypialnia_szafa.jpg"><figcaption>Sypialnia: szafa PAX 200 z drzwiami MEHAMN, pusta ściana pod projekcję</figcaption></figure><figure><img src="08_biuro.jpg"><figcaption>Biuro: Wasze biurka 120×70 obok siebie pod lewą ścianą, BILLY, szafa we wnęce</figcaption></figure></section><section class="strona render para"><figure><img src="09_lazienka.jpg"><figcaption>Łazienka: walk-in 90 ze złotym profilem, trawertyn, umywalka 60 orzech</figcaption></figure><figure><img src="10_lazienka_pralka_wc.jpg"><figcaption>Łazienka – wariant A (grzejnik przesunięty o 50 cm): pralka + suszarka w słupku</figcaption></figure></section><section class="strona render para"><figure><img src="10b_lazienka_pralka_wc.jpg"><figcaption>Łazienka – wariant B (grzejnik zostaje): sama pralka pod grzejnikiem, bez suszarki</figcaption></figure></section><section class="strona render siatka"><figure><img src="20_3D_pd_zach.jpg"><figcaption>Przekrój 3D – widok od południowego zachodu</figcaption></figure><figure><img src="21_3D_pd_wsch.jpg"><figcaption>Przekrój 3D – widok od południowego wschodu</figcaption></figure><figure><img src="22_3D_pn_wsch.jpg"><figcaption>Przekrój 3D – widok od północnego wschodu</figcaption></figure><figure><img src="23_3D_pn_zach.jpg"><figcaption>Przekrój 3D – widok od północnego zachodu</figcaption></figure></section><section class="strona plan"><h2>Rzut z meblami</h2><img src="rzut_meble.jpg"></section><section class="strona plan"><h2>Rzut z wymiarami rzeczywistymi</h2><img src="rzut_wymiary.jpg"></section>
+<section class="strona tekst">
+  <h2>Telewizor – ile cali?</h2>
+  <p>Ekran na ścianie z lamelami, oczy na sofie ok. <b>1.9 m</b> od ekranu
+  (sofa 88 cm głęboka, plecy przy grzejniku). Kąt widzenia 30° (SMPTE) to minimum, 40° (THX) to efekt kina.</p>
+  <table class="tab">
+    <tr><th>przekątna</th><th>szerokość</th><th>kąt widzenia</th><th>ocena</th></tr><tr class=""><td>50″</td><td>111 cm</td><td>32°</td><td>maksimum (kino)</td></tr><tr class="wyb"><td>55″</td><td>122 cm</td><td>36°</td><td>zalecany</td></tr><tr class=""><td>65″</td><td>144 cm</td><td>41°</td><td>maksimum (kino)</td></tr><tr class=""><td>75″</td><td>166 cm</td><td>47°</td><td>za duży</td></tr>
+  </table>
+  <p class="wniosek"><b>Wybór: 55″</b> (dowolny model, np. LG OLED 55C6, ok. 122,5 cm szerokości). Mieści się na lamelach 180 cm i szafce RTV 180 cm.
+  65″ to górna granica – tylko jeśli głównie filmy. 75″ zdominuje salon.</p>
+
+  <h2>Podłoga w jodełkę</h2>
+  <p>Ok. <b>46 m²</b> (pokoje, przedpokój, kuchnia) + 10–15% zapasu na docinki = <b>51–53 m²</b>.
+  Robocizna w Łodzi: panele 44–47,50 zł/m², jodełka ok. 2× drożej (~90 zł/m² → ok. 4–4,5 tys. zł).</p>
+  <table class="tab">
+    <tr><th>produkt</th><th>typ</th><th>cena</th><th>uwagi</th></tr><tr><td><a href="https://www.abra-meble.pl/panele-podlogowe-wodoodporne-jodelka-dab-honey-8mm-ac5-herringbone-wr-63267">Laminat Dąb Honey Herringbone WR 8 mm AC5 (jodełka)</a><br><small>Abra</small></td><td>laminat click, wodoodporny<br><small>AC5 · 8 mm</small></td><td class="r">82,95 zł/m²</td><td>najtańszy, miodowy dąb, pływający – dylatacja 8–10 mm</td></tr><tr><td><a href="https://www.castorama.pl/panele-podlogowe-laminowane-wodoodporne-goodhome-dab-bursztynowy-jodelka-ac4-1-20-m2/5063022950345_CAPL.prd">Laminat GoodHome Dąb Bursztynowy jodełka AC4</a><br><small>Castorama</small></td><td>laminat click<br><small>AC4 · 8 mm</small></td><td class="r">79,98 zł/m²</td><td>odcień bursztynowy, dostępny od ręki w Castoramie</td></tr><tr><td><a href="https://www.castorama.pl/panele-podlogowe-winylowe-barlinek-spc-dab-vero-jodelka-4-1-mm-1-47-m2/5906737914496_CAPL.prd">SPC Barlinek Dąb Vero jodełka 4+1 mm</a><br><small>Castorama</small></td><td>winyl SPC click<br><small>kl. 33 · 5 mm</small></td><td class="r">108 zł/m²</td><td>wodoszczelny, cichszy niż laminat</td></tr><tr><td><a href="https://arbiton.com/pl/panele-winylowe-arbiton-db-amaron-hb-da158-dab-harlow">LVT klejony Arbiton DB Amaron HB Dąb Harlow (najlepszy bez listew)</a><br><small>Arbiton</small></td><td>winyl LVT klejony<br><small>2,5 mm</small></td><td class="r">119 zł/m²</td><td>bez dylatacji – najlepszy pod brak listew</td></tr>
+  </table>
+  <h3>Bez listew przypodłogowych</h3>
+  <p>Profil podtynkowy <a href="https://fspro.pl/catalog/listwa-przypodlogowa-szczelinowa-aluminiowa-f12015">FSPRO F1.2015</a> (aluminium, 24 zł/mb, ok. 70 mb ≈ 1,7 tys. zł)
+  montowany <b>przed tynkiem/gładzią</b> – ściana kończy się równo, a szczelina chowa dylatację 8–10 mm paneli pływających.
+  Najprościej: winyl klejony (bez dylatacji). Kontakt FSPRO: +48 733 492 490, fspro@fspro.pl.
+  Alternatywy: <a href="https://4wall.pl/664_ukryte-listwy-przypodlogowe-">4wall.pl</a>,
+  <a href="https://wallup.pl/oferta/listwy-podtynkowe/">WALL UP</a> (+48 604 932 411).</p>
+</section><section class="produkty"><h1 class="dzial">Lista zakupów</h1><h2 class="pokoj">Salon</h2><div class="karty"><div class="karta">
+  <a href="https://www.ikea.com/pl/pl/p/valnaes-sofa-3-osobowa-knaebaeck-jasnobezowy-s89615335/"><img src="z_s01.jpg"></a>
+  <div class="opis"><b class="id">s01</b> Sofa VALNÄS 3-os., Knäbäck jasnobeżowy, nogi dąb + mosiądz</div>
+  <div class="meta"><span class="cena">2 799 zł</span><span>× 1</span><span>246×94×90</span></div>
+  <div class="link"><a href="https://www.ikea.com/pl/pl/p/valnaes-sofa-3-osobowa-knaebaeck-jasnobezowy-s89615335/">IKEA · ikea.com ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.brw.pl/szafka-rtv-180-cm-pod-telewizor-nivaro-orzech-warmia,773909"><img src="z_s02.jpg"></a>
+  <div class="opis"><b class="id">s02</b> Szafka RTV NIVARO 180, orzech warmia</div>
+  <div class="meta"><span class="cena">599 zł</span><span>× 1</span><span>180×40×55</span></div>
+  <div class="link"><a href="https://www.brw.pl/szafka-rtv-180-cm-pod-telewizor-nivaro-orzech-warmia,773909">BRW · brw.pl ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.castorama.pl/panel-lamelowy-akustyczny-scienny-foge-drewno-60-x-280-cm-orzech/5905562211169_CAPL.prd"><img src="z_s03.jpg"></a>
+  <div class="opis"><b class="id">s03</b> Panel lamelowy Foge, fornir orzech 60×280</div>
+  <div class="meta"><span class="cena">258 zł/szt.</span><span>× 3 (180 cm, przyciąć do 256)</span><span>60×280</span></div>
+  <div class="link"><a href="https://www.castorama.pl/panel-lamelowy-akustyczny-scienny-foge-drewno-60-x-280-cm-orzech/5905562211169_CAPL.prd">Castorama · castorama.pl ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.ceneo.pl/196743510"><img src="z_s04.jpg"></a>
+  <div class="opis"><b class="id">s04</b> TV LG OLED 55C6 55″ (dowolny 55″)<span class="tag">przykład</span></div>
+  <div class="meta"><span class="cena">ok. 6 000 zł</span><span>× 1</span><span>122,5×70,5</span></div>
+  <div class="link"><a href="https://www.ceneo.pl/196743510">Ceneo · ceneo.pl ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.ikea.com/pl/pl/p/gladom-stolik-z-taca-ciemny-szarozielony-70578451/"><img src="z_s05.jpg"></a>
+  <div class="opis"><b class="id">s05</b> Stolik z tacą GLADOM, ciemny szarozielony</div>
+  <div class="meta"><span class="cena">49,99 zł</span><span>× 2</span><span>Ø45×53</span></div>
+  <div class="link"><a href="https://www.ikea.com/pl/pl/p/gladom-stolik-z-taca-ciemny-szarozielony-70578451/">IKEA · ikea.com ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.brw.pl/konsimo-duco-fotel-koktajlowy-welurowy-na-wysokich-drewnianych-nogach,757978"><img src="z_s06.jpg"></a>
+  <div class="opis"><b class="id">s06</b> Fotel KONSIMO DUCO, welur ciemnozielony</div>
+  <div class="meta"><span class="cena">849 zł</span><span>× 1</span><span>63×65×89</span></div>
+  <div class="link"><a href="https://www.brw.pl/konsimo-duco-fotel-koktajlowy-welurowy-na-wysokich-drewnianych-nogach,757978">BRW · brw.pl ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.ikea.com/pl/pl/p/stockholm-dywan-tkany-na-plasko-wykonano-recznie-w-paski-czarny-zlamana-biel-80104862/"><img src="z_s07.jpg"></a>
+  <div class="opis"><b class="id">s07</b> Dywan STOCKHOLM w paski czarny/złamana biel</div>
+  <div class="meta"><span class="cena">799 zł</span><span>× 1</span><span>170×240</span></div>
+  <div class="link"><a href="https://www.ikea.com/pl/pl/p/stockholm-dywan-tkany-na-plasko-wykonano-recznie-w-paski-czarny-zlamana-biel-80104862/">IKEA · ikea.com ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.ikea.com/pl/pl/p/oekensand-lampa-podlogowa-buk-bialy-00541526/"><img src="z_s08.jpg"></a>
+  <div class="opis"><b class="id">s08</b> Lampa podłogowa ÖKENSAND buk/biały</div>
+  <div class="meta"><span class="cena">199 zł</span><span>× 1</span><span>wys. 154</span></div>
+  <div class="link"><a href="https://www.ikea.com/pl/pl/p/oekensand-lampa-podlogowa-buk-bialy-00541526/">IKEA · ikea.com ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.ikea.com/pl/pl/p/gullsudare-havsdjup-lampa-wiszaca-bialy-s89613303/"><img src="z_s09.jpg"></a>
+  <div class="opis"><b class="id">s09</b> Lampa wisząca GULLSUDARE/HAVSDJUP Ø70</div>
+  <div class="meta"><span class="cena">49,99 zł</span><span>× 1</span><span>Ø70</span></div>
+  <div class="link"><a href="https://www.ikea.com/pl/pl/p/gullsudare-havsdjup-lampa-wiszaca-bialy-s89613303/">IKEA · ikea.com ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.ikea.com/pl/pl/p/akterspring-lampa-stolowa-opalowa-biel-szklo-mosiadzowane-00586548/"><img src="z_s10.jpg"></a>
+  <div class="opis"><b class="id">s10</b> Lampa stołowa AKTERSPRING opal/mosiądz</div>
+  <div class="meta"><span class="cena">179 zł</span><span>× 3</span><span>wys. 39</span></div>
+  <div class="link"><a href="https://www.ikea.com/pl/pl/p/akterspring-lampa-stolowa-opalowa-biel-szklo-mosiadzowane-00586548/">IKEA · ikea.com ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.castorama.pl/polka-cusko-30-x-235-x-600-mm-orzech/5059340670706_CAPL.prd"><img src="z_s11.jpg"></a>
+  <div class="opis"><b class="id">s11</b> Półka GoodHome Cusko orzech 60×23,5 (ukryte mocowanie)</div>
+  <div class="meta"><span class="cena">10 zł (wyprzedaż, sklep stacjonarny)</span><span>× 1</span><span>60×23,5×3,8</span></div>
+  <div class="link"><a href="https://www.castorama.pl/polka-cusko-30-x-235-x-600-mm-orzech/5059340670706_CAPL.prd">Castorama · castorama.pl ↗</a></div>
+</div><div class="karta">
+  <div class="brak">model dobierze instalator</div>
+  <div class="opis"><b class="id">s12</b> Klimatyzator ścienny ok. 2,5 kW (np. GREE Pular) z montażem<span class="tag">przykład</span></div>
+  <div class="meta"><span class="cena">ok. 2–2,5 tys. + montaż 1–2,5 tys.</span><span>× 1</span><span>70,4×18,5×26</span></div>
+  <div class="link"><a href="https://www.ceneo.pl/Klimatyzatory/p:GREE.htm">Ceneo · ceneo.pl ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.ikea.com/pl/pl/p/dytag-zaslona-2-szt-bezowy-na-tasmie-80607820/"><img src="z_s13.jpg"></a>
+  <div class="opis"><b class="id">s13</b> Zasłony DYTÅG len, beż (para)</div>
+  <div class="meta"><span class="cena">299 zł/para</span><span>× 2 pary</span><span>2×145×300, skrócić</span></div>
+  <div class="link"><a href="https://www.ikea.com/pl/pl/p/dytag-zaslona-2-szt-bezowy-na-tasmie-80607820/">IKEA · ikea.com ↗</a></div>
+</div></div><h2 class="pokoj">Barek</h2><div class="karty"><div class="karta">
+  <a href="https://www.ikea.com/pl/pl/p/metod-szafka-scienna-bialy-30205528/"><img src="z_j01.jpg"></a>
+  <div class="opis"><b class="id">j01</b> Szafka METOD 60×37×80 od strony kuchni w półwyspie (+ nóżki CAPITA 8 cm, zawiasy UTRUSTA)</div>
+  <div class="meta"><span class="cena">115 + 40 + 30 zł</span><span>× 1</span><span>60×37×80</span></div>
+  <div class="link"><a href="https://www.ikea.com/pl/pl/p/metod-szafka-scienna-bialy-30205528/">IKEA · ikea.com ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.sklum.com/pl/kup-wysokie-stolki/160094-wysoki-stolek-z-drewna-rattanu-i-skory-raysa.html"><img src="z_j02.jpg"></a>
+  <div class="opis"><b class="id">j02</b> Hoker Raysa 65 cm, plecionka cannage + ekoskóra, nogi stal</div>
+  <div class="meta"><span class="cena">399,95 zł</span><span>× 2</span><span>siedzisko 65</span></div>
+  <div class="link"><a href="https://www.sklum.com/pl/kup-wysokie-stolki/160094-wysoki-stolek-z-drewna-rattanu-i-skory-raysa.html">Sklum · sklum.com ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.ikea.com/pl/pl/p/kuddlava-skaftet-lampa-wiszaca-plisowane-bialy-s09603987/"><img src="z_j03.jpg"></a>
+  <div class="opis"><b class="id">j03</b> Lampa wisząca KUDDLAVA/SKAFTET plisowana</div>
+  <div class="meta"><span class="cena">69,99 zł</span><span>× 1</span><span>Ø59</span></div>
+  <div class="link"><a href="https://www.ikea.com/pl/pl/p/kuddlava-skaftet-lampa-wiszaca-plisowane-bialy-s09603987/">IKEA · ikea.com ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.castorama.pl/panel-lamelowy-akustyczny-scienny-foge-drewno-60-x-280-cm-orzech/5905562211169_CAPL.prd"><img src="z_j04.jpg"></a>
+  <div class="opis"><b class="id">j04</b> Panel lamelowy Foge orzech – tył i bok półwyspu (cięty)</div>
+  <div class="meta"><span class="cena">258 zł/szt.</span><span>× 2 (cięte na 88 cm)</span><span>60×280</span></div>
+  <div class="link"><a href="https://www.castorama.pl/panel-lamelowy-akustyczny-scienny-foge-drewno-60-x-280-cm-orzech/5905562211169_CAPL.prd">Castorama · castorama.pl ↗</a></div>
+</div></div><h2 class="pokoj">Kuchnia</h2><div class="karty"><div class="karta">
+  <a href="https://www.ikea.com/pl/pl/p/metod-szafka-stojaca-bialy-50205626/"><img src="z_k01.jpg"></a>
+  <div class="opis"><b class="id">k01</b> Korpusy METOD (dolne 60/30, słupek AGD, górne, nad zlewem 60×60 + 60×40 do sufitu)</div>
+  <div class="meta"><span class="cena">ok. 2 200 zł komplet</span><span>× komplet</span><span>60 gł.</span></div>
+  <div class="link"><a href="https://www.ikea.com/pl/pl/p/metod-szafka-stojaca-bialy-50205626/">IKEA · ikea.com ↗</a></div>
+</div><div class="karta">
+  <a href="https://qood.design/pl/front-ikea-metod/smooth-laminowane-wood"><img src="z_k02.jpg"></a>
+  <div class="opis"><b class="id">k02</b> Fronty laminat EGGER orzech „Brown Warmia Walnut” do METOD (na wymiar, z frontem półwyspu)</div>
+  <div class="meta"><span class="cena">ok. 750 zł/m² (~6,3 m² ≈ 4,7 tys.)</span><span>× komplet</span><span>na wymiar</span></div>
+  <div class="link"><a href="https://qood.design/pl/front-ikea-metod/smooth-laminowane-wood">qood.design · qood.design ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.ikea.com/pl/pl/p/ekbacken-blat-bialy-imitacja-marmuru-laminat-20609030/"><img src="z_k03.jpg"></a>
+  <div class="opis"><b class="id">k03</b> Blat EKBACKEN imitacja marmuru 186×63,5 (2 kuchnia + 1 półwysep 140×63,5)</div>
+  <div class="meta"><span class="cena">259 zł</span><span>× 3</span><span>186×63,5×2,8</span></div>
+  <div class="link"><a href="https://www.ikea.com/pl/pl/p/ekbacken-blat-bialy-imitacja-marmuru-laminat-20609030/">IKEA · ikea.com ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.ikea.com/pl/pl/p/kilsviken-zlew-wpuszczany-1-komora-bialy-kompozyt-kwarcowy-s09579218/"><img src="z_k04.jpg"></a>
+  <div class="opis"><b class="id">k04</b> Zlew KILSVIKEN 1 komora, biały kompozyt</div>
+  <div class="meta"><span class="cena">979 zł</span><span>× 1</span><span>56×46</span></div>
+  <div class="link"><a href="https://www.ikea.com/pl/pl/p/kilsviken-zlew-wpuszczany-1-komora-bialy-kompozyt-kwarcowy-s09579218/">IKEA · ikea.com ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.ceneo.pl/165063303"><img src="z_k05.jpg"></a>
+  <div class="opis"><b class="id">k05</b> Bateria Deante Olfato BQO_R72M złoto szczotkowane</div>
+  <div class="meta"><span class="cena">ok. 589 zł</span><span>× 1</span></div>
+  <div class="link"><a href="https://www.ceneo.pl/165063303">Ceneo · ceneo.pl ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.ikea.com/pl/pl/p/oevernaes-lodowka-zamrazarka-ikea-700-zintegrowany-00573046/"><img src="z_k06.jpg"></a>
+  <div class="opis"><b class="id">k06</b> Lodówka ÖVERNÄS IKEA 700 do zabudowy<span class="tag">przykład</span></div>
+  <div class="meta"><span class="cena">2 999 zł</span><span>× 1</span><span>54×55×178,5</span></div>
+  <div class="link"><a href="https://www.ikea.com/pl/pl/p/oevernaes-lodowka-zamrazarka-ikea-700-zintegrowany-00573046/">IKEA · ikea.com ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.ikea.com/pl/pl/p/raglanda-zmywarka-do-zabudowy-ikea-500-00568035/"><img src="z_k07.jpg"></a>
+  <div class="opis"><b class="id">k07</b> Zmywarka RÅGLANDA IKEA 500, 60 cm<span class="tag">przykład</span></div>
+  <div class="meta"><span class="cena">1 799 zł</span><span>× 1</span><span>60</span></div>
+  <div class="link"><a href="https://www.ikea.com/pl/pl/p/raglanda-zmywarka-do-zabudowy-ikea-500-00568035/">IKEA · ikea.com ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.ikea.com/pl/pl/p/smaklig-plyta-indukcyjna-ikea-500-czarny-50467883/"><img src="z_k08.jpg"></a>
+  <div class="opis"><b class="id">k08</b> Płyta indukcyjna SMAKLIG IKEA 500<span class="tag">przykład</span></div>
+  <div class="meta"><span class="cena">1 499 zł</span><span>× 1</span><span>59×51</span></div>
+  <div class="link"><a href="https://www.ikea.com/pl/pl/p/smaklig-plyta-indukcyjna-ikea-500-czarny-50467883/">IKEA · ikea.com ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.ikea.com/pl/pl/p/spjutbo-piekarnik-z-termoobiegiem-funkcja-grillowania-czarny-ikea-500-00600276/"><img src="z_k09.jpg"></a>
+  <div class="opis"><b class="id">k09</b> Piekarnik SPJUTBO IKEA 500<span class="tag">przykład</span></div>
+  <div class="meta"><span class="cena">1 699 zł</span><span>× 1</span><span>60</span></div>
+  <div class="link"><a href="https://www.ikea.com/pl/pl/p/spjutbo-piekarnik-z-termoobiegiem-funkcja-grillowania-czarny-ikea-500-00600276/">IKEA · ikea.com ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.ikea.com/pl/pl/p/underverk-wbudowany-okap-kominowy-stal-nierdz-70389139/"><img src="z_k10.jpg"></a>
+  <div class="opis"><b class="id">k10</b> Okap UNDERVERK wbudowany 60 (365 m³/h w obiegu)<span class="tag">przykład</span></div>
+  <div class="meta"><span class="cena">999 zł</span><span>× 1</span><span>60</span></div>
+  <div class="link"><a href="https://www.ikea.com/pl/pl/p/underverk-wbudowany-okap-kominowy-stal-nierdz-70389139/">IKEA · ikea.com ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.ikea.com/pl/pl/p/lysekil-panel-scienny-2str-efekt-wyrazistego-bialego-marmuru-imitacja-bialego-marmuru-30609077/"><img src="z_k11.jpg"></a>
+  <div class="opis"><b class="id">k11</b> Panel ścienny LYSEKIL efekt białego marmuru (zamiast płytek)</div>
+  <div class="meta"><span class="cena">199 zł/szt.</span><span>× 4 (ok. 2,1 m²)</span><span>119,6×55×0,2</span></div>
+  <div class="link"><a href="https://www.ikea.com/pl/pl/p/lysekil-panel-scienny-2str-efekt-wyrazistego-bialego-marmuru-imitacja-bialego-marmuru-30609077/">IKEA · ikea.com ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.ikea.com/pl/pl/p/skydrag-listwa-oswietleniowa-led-blat-szafka-z-czujnikiem-mozliwosc-sciemniania-bialy-10529374/"><img src="z_k12.jpg"></a>
+  <div class="opis"><b class="id">k12</b> Listwa LED SKYDRAG 60 z czujnikiem</div>
+  <div class="meta"><span class="cena">75 zł</span><span>× 3</span><span>60</span></div>
+  <div class="link"><a href="https://www.ikea.com/pl/pl/p/skydrag-listwa-oswietleniowa-led-blat-szafka-z-czujnikiem-mozliwosc-sciemniania-bialy-10529374/">IKEA · ikea.com ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.castorama.pl/uchwyt-meblowy-reling-goodhome-annatto-188-mm-mosiadz/5059340482071_CAPL.prd"><img src="z_k13.jpg"></a>
+  <div class="opis"><b class="id">k13</b> Uchwyt GoodHome Annatto 128 mm, mosiądz</div>
+  <div class="meta"><span class="cena">21,98 zł/2 szt.</span><span>× ok. 20 szt.</span><span>188</span></div>
+  <div class="link"><a href="https://www.castorama.pl/uchwyt-meblowy-reling-goodhome-annatto-188-mm-mosiadz/5059340482071_CAPL.prd">Castorama · castorama.pl ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.ikea.com/pl/pl/p/mudderverk-lampa-wiszaca-mosiadz-opalowa-biel-szklo-10549409/"><img src="z_k15.jpg"></a>
+  <div class="opis"><b class="id">k15</b> Lampa wisząca MUDDERVERK mosiądz/opal Ø29</div>
+  <div class="meta"><span class="cena">149 zł</span><span>× 4</span><span>Ø29</span></div>
+  <div class="link"><a href="https://www.ikea.com/pl/pl/p/mudderverk-lampa-wiszaca-mosiadz-opalowa-biel-szklo-10549409/">IKEA · ikea.com ↗</a></div>
+</div><div class="karta">
+  <a href="https://visionofveneer.pl/products/fronty-rattanowe"><img src="z_k16.jpg"></a>
+  <div class="opis"><b class="id">k16</b> Front z plecionką wiedeńską 60×40, prześwitujący (górny moduł nad zlewem, przewiew do kratki K7)</div>
+  <div class="meta"><span class="cena">1 099 zł/m² → ok. 260 zł</span><span>× 1</span><span>59,7×39,7</span></div>
+  <div class="link"><a href="https://visionofveneer.pl/products/fronty-rattanowe">Vision of Veneer · visionofveneer.pl ↗</a></div>
+</div></div><h2 class="pokoj">Przedpokój</h2><div class="karty"><div class="karta">
+  <a href="https://www.ikea.com/pl/pl/p/bjoerneskogen-drzwi-z-zawiasami-okleina-orzechowa-s09573202/"><img src="z_p01.jpg"></a>
+  <div class="opis"><b class="id">p01</b> Szafa PAX 75×58×236 + drzwi BJÖRNESKOGEN orzech 50 + ÅHEIM lustro 25</div>
+  <div class="meta"><span class="cena">335 + 665 + 365 zł</span><span>× 1</span><span>75×58×236</span></div>
+  <div class="link"><a href="https://www.ikea.com/pl/pl/p/bjoerneskogen-drzwi-z-zawiasami-okleina-orzechowa-s09573202/">IKEA · ikea.com ↗</a></div>
+</div><div class="karta">
+  <a href="https://emrawood.pl/regal-szafka-na-buty-orzech-z-siedziskiem-kolory-drewno-lite-rbs-27-rozmiary-od-50-cm-do-120-cm-p-3271.html"><img src="z_p02.jpg"></a>
+  <div class="opis"><b class="id">p02</b> Ławka z półkami na buty RBS-27, lita olcha bejca orzech, siedzisko ecru, rurki chrom</div>
+  <div class="meta"><span class="cena">ok. 544 zł (konfig. 60×35×45)</span><span>× 1</span><span>60×35×45</span></div>
+  <div class="link"><a href="https://emrawood.pl/regal-szafka-na-buty-orzech-z-siedziskiem-kolory-drewno-lite-rbs-27-rozmiary-od-50-cm-do-120-cm-p-3271.html">Emrawood (producent PL) · emrawood.pl ↗</a></div>
+</div><div class="karta">
+  <a href="https://mebleb.pl/sklep/wieszak-na-ubrania-z-polka-w-2/"><img src="z_p03.jpg"></a>
+  <div class="opis"><b class="id">p03</b> Wieszak z półką W-2, płyta orzech, 4 podwójne haczyki stare złoto</div>
+  <div class="meta"><span class="cena">187 zł</span><span>× 1</span><span>60×20×40</span></div>
+  <div class="link"><a href="https://mebleb.pl/sklep/wieszak-na-ubrania-z-polka-w-2/">Meb-Leb · mebleb.pl ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.ikea.com/pl/pl/p/staell-szafka-na-buty-4-przegrody-okl-deb-40530229/"><img src="z_p04.jpg"></a>
+  <div class="opis"><b class="id">p04</b> Szafka na buty STÄLL, 4 przegrody, okl. dębowa</div>
+  <div class="meta"><span class="cena">499 zł</span><span>× 1</span><span>96×17×90</span></div>
+  <div class="link"><a href="https://www.ikea.com/pl/pl/p/staell-szafka-na-buty-4-przegrody-okl-deb-40530229/">IKEA · ikea.com ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.westwing.pl/okr-g-e-lustro-cienne-ida-136691.html?simple=DEQ21WES99879-172118"><img src="z_p05.jpg"></a>
+  <div class="opis"><b class="id">p05</b> Lustro Ida okrągłe złote Ø55</div>
+  <div class="meta"><span class="cena">269,90 zł</span><span>× 1</span><span>Ø55</span></div>
+  <div class="link"><a href="https://www.westwing.pl/okr-g-e-lustro-cienne-ida-136691.html?simple=DEQ21WES99879-172118">Westwing · westwing.pl ↗</a></div>
+</div></div><h2 class="pokoj">Sypialnia</h2><div class="karty"><div class="karta">
+  <a href="https://www.ikea.com/pl/pl/p/idanas-rama-lozka-ciemnobrazowy-bejcowany-00458895/"><img src="z_y01.jpg"></a>
+  <div class="opis"><b class="id">y01</b> Rama łóżka IDANÄS 160×200 ciemnobrązowa</div>
+  <div class="meta"><span class="cena">1 599 zł</span><span>× 1</span><span>171×207</span></div>
+  <div class="link"><a href="https://www.ikea.com/pl/pl/p/idanas-rama-lozka-ciemnobrazowy-bejcowany-00458895/">IKEA · ikea.com ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.ikea.com/pl/pl/p/valevag-materac-sprezyny-kieszeniowe-twardy-jasnoniebieski-40450680/"><img src="z_y02.jpg"></a>
+  <div class="opis"><b class="id">y02</b> Materac VALEVÅG kieszeniowy twardy 160×200</div>
+  <div class="meta"><span class="cena">1 099 zł</span><span>× 1</span><span>160×200</span></div>
+  <div class="link"><a href="https://www.ikea.com/pl/pl/p/valevag-materac-sprezyny-kieszeniowe-twardy-jasnoniebieski-40450680/">IKEA · ikea.com ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.ikea.com/pl/pl/p/mehamn-drzwi-przesuwne-czarny-2str-orzech-s59609010/"><img src="z_y03.jpg"></a>
+  <div class="opis"><b class="id">y03</b> Szafa PAX 2×100 + drzwi przesuwne MEHAMN czarny/orzech</div>
+  <div class="meta"><span class="cena">720 + 1 225 zł</span><span>× 1</span><span>200×66×236</span></div>
+  <div class="link"><a href="https://www.ikea.com/pl/pl/p/mehamn-drzwi-przesuwne-czarny-2str-orzech-s59609010/">IKEA · ikea.com ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.sweeek.pl/product/zestaw-2-stolikow-nocnych-z-drewna-w-kolorze-orzecha"><img src="z_y04.jpg"></a>
+  <div class="opis"><b class="id">y04</b> Stoliki nocne orzech, zestaw 2 szt.</div>
+  <div class="meta"><span class="cena">479 zł/2 szt.</span><span>× 1 zestaw</span><span>39×39×55</span></div>
+  <div class="link"><a href="https://www.sweeek.pl/product/zestaw-2-stolikow-nocnych-z-drewna-w-kolorze-orzecha">sweeek · sweeek.pl ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.ikea.com/pl/pl/p/jaernvaeg-dywan-z-krotkim-wlosiem-ozdobny-wzor-bezowy-ciemny-bez-20624243/"><img src="z_y05.jpg"></a>
+  <div class="opis"><b class="id">y05</b> Dywan JÄRNVÄG beż 160×230</div>
+  <div class="meta"><span class="cena">399 zł</span><span>× 1</span><span>160×230</span></div>
+  <div class="link"><a href="https://www.ikea.com/pl/pl/p/jaernvaeg-dywan-z-krotkim-wlosiem-ozdobny-wzor-bezowy-ciemny-bez-20624243/">IKEA · ikea.com ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.ikea.com/pl/pl/p/lack-polka-scienna-brazowy-orzech-70653327/"><img src="z_y06.jpg"></a>
+  <div class="opis"><b class="id">y06</b> Półka LACK brązowy orzech 110×26</div>
+  <div class="meta"><span class="cena">69,99 zł</span><span>× 3</span><span>110×26</span></div>
+  <div class="link"><a href="https://www.ikea.com/pl/pl/p/lack-polka-scienna-brazowy-orzech-70653327/">IKEA · ikea.com ↗</a></div>
+</div><div class="karta">
+  <a href="https://mediamarkt.pl/pl/product/_projektor-xgimi-mogo-2-pro-new-szary-1502932.html"><img src="z_y07.jpg"></a>
+  <div class="opis"><b class="id">y07</b> Projektor XGIMI MoGo 2 Pro (Full HD, throw 1,2:1) – ok. 108″ na ścianę<span class="tag">przykład</span></div>
+  <div class="meta"><span class="cena">1 399 zł</span><span>× 1</span><span>z 2,87 m ≈ 240×135 cm</span></div>
+  <div class="link"><a href="https://mediamarkt.pl/pl/product/_projektor-xgimi-mogo-2-pro-new-szary-1502932.html">MediaMarkt · mediamarkt.pl ↗</a></div>
+</div></div><h2 class="pokoj">Biuro</h2><div class="karty"><div class="karta">
+  <a href="https://www.ikea.com/pl/pl/p/flintan-krzeslo-biurowe-z-podlokietnikami-czarny-s89424468/"><img src="z_b02.jpg"></a>
+  <div class="opis"><b class="id">b02</b> Krzesło biurowe FLINTAN z podłokietnikami, czarne (jeśli nie macie swoich)</div>
+  <div class="meta"><span class="cena">299 zł</span><span>× 2</span><span>siedzisko 45–58</span></div>
+  <div class="link"><a href="https://www.ikea.com/pl/pl/p/flintan-krzeslo-biurowe-z-podlokietnikami-czarny-s89424468/">IKEA · ikea.com ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.ikea.com/pl/pl/p/pax-obudowa-szafy-bialy-20214571/"><img src="z_b03.jpg"></a>
+  <div class="opis"><b class="id">b03</b> Szafa we wnęce: PAX 75 + segment 20 + drzwi FORSAND 50+25</div>
+  <div class="meta"><span class="cena">ok. 1 025 zł</span><span>× 1</span><span>95×58×236</span></div>
+  <div class="link"><a href="https://www.ikea.com/pl/pl/p/pax-obudowa-szafy-bialy-20214571/">IKEA · ikea.com ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.ikea.com/pl/pl/p/billy-regal-brazowy-imitacja-orzecha-50508652/"><img src="z_b04.jpg"></a>
+  <div class="opis"><b class="id">b04</b> Regał BILLY brązowy orzech 80×28×202</div>
+  <div class="meta"><span class="cena">349 zł</span><span>× 1</span><span>80×28×202</span></div>
+  <div class="link"><a href="https://www.ikea.com/pl/pl/p/billy-regal-brazowy-imitacja-orzecha-50508652/">IKEA · ikea.com ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.ikea.com/pl/pl/p/roedflik-lampa-na-biurko-szarozielony-80582706/"><img src="z_b05.jpg"></a>
+  <div class="opis"><b class="id">b05</b> Lampka biurkowa RÖDFLIK szarozielona</div>
+  <div class="meta"><span class="cena">99,99 zł</span><span>× 2</span></div>
+  <div class="link"><a href="https://www.ikea.com/pl/pl/p/roedflik-lampa-na-biurko-szarozielony-80582706/">IKEA · ikea.com ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.ikea.com/pl/pl/p/tandlundfly-roleta-podwojna-50633953/"><img src="z_b06.jpg"></a>
+  <div class="opis"><b class="id">b06</b> Roleta podwójna TANDLUNDFLY 90×250</div>
+  <div class="meta"><span class="cena">199 zł</span><span>× 1</span><span>90×250</span></div>
+  <div class="link"><a href="https://www.ikea.com/pl/pl/p/tandlundfly-roleta-podwojna-50633953/">IKEA · ikea.com ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.ikea.com/pl/pl/p/stroeg-dywan-tkany-na-plasko-naturalny-10527049/"><img src="z_b07.jpg"></a>
+  <div class="opis"><b class="id">b07</b> Dywan STRÖG juta 120×180</div>
+  <div class="meta"><span class="cena">149 zł</span><span>× 1</span><span>120×180</span></div>
+  <div class="link"><a href="https://www.ikea.com/pl/pl/p/stroeg-dywan-tkany-na-plasko-naturalny-10527049/">IKEA · ikea.com ↗</a></div>
+</div></div><h2 class="pokoj">Łazienka</h2><div class="karty"><div class="karta">
+  <a href="https://www.lazienkaplus.pl/pl/deante-prizma-scianka-prysznicowa-walk-in-90-cm-zloty-szczotkowanyszklo-przezroczyste-ktj_r39r,664091,68,i/"><img src="z_l01.jpg"></a>
+  <div class="opis"><b class="id">l01</b> Ścianka walk-in Deante Prizma 90, złoty szczotkowany</div>
+  <div class="meta"><span class="cena">1 279 zł</span><span>× 1</span><span>90×195, 6 mm</span></div>
+  <div class="link"><a href="https://www.lazienkaplus.pl/pl/deante-prizma-scianka-prysznicowa-walk-in-90-cm-zloty-szczotkowanyszklo-przezroczyste-ktj_r39r,664091,68,i/">Łazienkaplus · lazienkaplus.pl ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.lazienkaplus.pl/pl/rea-bliss-zestaw-prysznicowy-scienny-z-deszczownica-zloty-szczotkowany-rea-p8413,680833,138,i/"><img src="z_l02.jpg"></a>
+  <div class="opis"><b class="id">l02</b> Zestaw prysznicowy termostatyczny Rea Bliss REA-P8413, złoty szczotkowany</div>
+  <div class="meta"><span class="cena">749 zł</span><span>× 1</span><span>natynkowy, termostat</span></div>
+  <div class="link"><a href="https://www.lazienkaplus.pl/pl/rea-bliss-zestaw-prysznicowy-scienny-z-deszczownica-zloty-szczotkowany-rea-p8413,680833,138,i/">Łazienkaplus · lazienkaplus.pl ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.lazienkaplus.pl/pl/cersanit-lara-umywalka-z-szafka-60-cm-zestaw-meblowy-orzech-s801-143-dsm,506241,141,i/"><img src="z_l03.jpg"></a>
+  <div class="opis"><b class="id">l03</b> Szafka z umywalką Cersanit Lara 60 orzech</div>
+  <div class="meta"><span class="cena">699 zł</span><span>× 1</span><span>59,4×44,7×46</span></div>
+  <div class="link"><a href="https://www.lazienkaplus.pl/pl/cersanit-lara-umywalka-z-szafka-60-cm-zestaw-meblowy-orzech-s801-143-dsm,506241,141,i/">Łazienkaplus · lazienkaplus.pl ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.lazienkaplus.pl/pl/omnires-y-bateria-umywalkowa-stojaca-zloty-szczotkowany-y1210nglb,556024,118,i/"><img src="z_l04.jpg"></a>
+  <div class="opis"><b class="id">l04</b> Bateria umywalkowa Omnires Y Y1210NGLB złoty szczotkowany</div>
+  <div class="meta"><span class="cena">629,99 zł</span><span>× 1</span></div>
+  <div class="link"><a href="https://www.lazienkaplus.pl/pl/omnires-y-bateria-umywalkowa-stojaca-zloty-szczotkowany-y1210nglb,556024,118,i/">Łazienkaplus · lazienkaplus.pl ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.castorama.pl/lustro-okragle-goodhome-tisa-slim-60-cm-zlote/5063022703873_CAPL.prd"><img src="z_l05.jpg"></a>
+  <div class="opis"><b class="id">l05</b> Lustro okrągłe GoodHome Tisa Slim 60 złote</div>
+  <div class="meta"><span class="cena">248 zł</span><span>× 1</span><span>Ø60</span></div>
+  <div class="link"><a href="https://www.castorama.pl/lustro-okragle-goodhome-tisa-slim-60-cm-zlote/5063022703873_CAPL.prd">Castorama · castorama.pl ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.lazienkaplus.pl/pl/nowodvorski-ice-ball-kinkiet-1x25w-bialymosiadz-8126,578814,356,i/"><img src="z_l06.jpg"></a>
+  <div class="opis"><b class="id">l06</b> Kinkiet Nowodvorski Ice Ball 8126 IP44</div>
+  <div class="meta"><span class="cena">379 zł</span><span>× 1</span><span>Ø12</span></div>
+  <div class="link"><a href="https://www.lazienkaplus.pl/pl/nowodvorski-ice-ball-kinkiet-1x25w-bialymosiadz-8126,578814,356,i/">Łazienkaplus · lazienkaplus.pl ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.lazienkaplus.pl/pl/grohe-rapid-sl-stelaz-podtynkowy-do-wc-38528001,26673,129,i/"><img src="z_l07.jpg"></a>
+  <div class="opis"><b class="id">l07</b> Stelaż WC Grohe Rapid SL 38528001</div>
+  <div class="meta"><span class="cena">599,99 zł</span><span>× 1</span><span>wys. 113</span></div>
+  <div class="link"><a href="https://www.lazienkaplus.pl/pl/grohe-rapid-sl-stelaz-podtynkowy-do-wc-38528001,26673,129,i/">Łazienkaplus · lazienkaplus.pl ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.lazienkaplus.pl/pl/grohe-skate-przycisk-splukujacy-do-wc-brushed-cool-sunrise-38732gn0,526018,130,i/"><img src="z_l08.jpg"></a>
+  <div class="opis"><b class="id">l08</b> Przycisk Grohe Skate Cosmopolitan 38732GN0</div>
+  <div class="meta"><span class="cena">586,47 zł</span><span>× 1</span></div>
+  <div class="link"><a href="https://www.lazienkaplus.pl/pl/grohe-skate-przycisk-splukujacy-do-wc-brushed-cool-sunrise-38732gn0,526018,130,i/">Łazienkaplus · lazienkaplus.pl ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.lazienkaplus.pl/pl/roca-gap-round-miska-wc-wiszaca-rimless-z-deska-wolnoopadajaca-slim-biala-a34h0n8000,532131,89,i/"><img src="z_l09.jpg"></a>
+  <div class="opis"><b class="id">l09</b> Miska WC Roca Gap Round Rimless + deska slim</div>
+  <div class="meta"><span class="cena">1 023,32 zł</span><span>× 1</span><span>54×35,5</span></div>
+  <div class="link"><a href="https://www.lazienkaplus.pl/pl/roca-gap-round-miska-wc-wiszaca-rimless-z-deska-wolnoopadajaca-slim-biala-a34h0n8000,532131,89,i/">Łazienkaplus · lazienkaplus.pl ↗</a></div>
+</div><div class="karta">
+  <a href="https://dekordia.pl/produkt/wloski-gres-na-zewnatrz-emil-ceramica-dual-travertine-poro-aperto-beige-silktech-rektyfikowany-60x120.html"><img src="z_l11.jpg"></a>
+  <div class="opis"><b class="id">l11</b> Gres Emil Ceramica Dual Travertine Beige 60×120 (ściany)</div>
+  <div class="meta"><span class="cena">ok. 182–200 zł/m²</span><span>× ok. 20 m² (wszystkie ściany razem z prysznicem)</span><span>60×120</span></div>
+  <div class="link"><a href="https://dekordia.pl/produkt/wloski-gres-na-zewnatrz-emil-ceramica-dual-travertine-poro-aperto-beige-silktech-rektyfikowany-60x120.html">Dekordia · dekordia.pl ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.castorama.pl/gres-mrozoodporny-sherwood-oak-15-x-100-cm-1-23-m2/8021122956121_CAPL.prd"><img src="z_l12.jpg"></a>
+  <div class="opis"><b class="id">l12</b> Gres drewnopodobny Sherwood Oak 15×100 R10 – podłoga w jodełkę</div>
+  <div class="meta"><span class="cena">108 zł/m²</span><span>× ok. 6,2 m² (5,4 + 15% na jodełkę)</span><span>15×100, PEI 5</span></div>
+  <div class="link"><a href="https://www.castorama.pl/gres-mrozoodporny-sherwood-oak-15-x-100-cm-1-23-m2/8021122956121_CAPL.prd">Castorama · castorama.pl ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.lazienkaplus.pl/pl/omnires-modern-project-wieszak-na-recznik-40-cm-zloto-szczotkowane-mp60214glb,566373,162,i/"><img src="z_l13.jpg"></a>
+  <div class="opis"><b class="id">l13</b> Wieszak na ręcznik Omnires MP60214GLB 40</div>
+  <div class="meta"><span class="cena">195,50 zł</span><span>× 1</span><span>40</span></div>
+  <div class="link"><a href="https://www.lazienkaplus.pl/pl/omnires-modern-project-wieszak-na-recznik-40-cm-zloto-szczotkowane-mp60214glb,566373,162,i/">Łazienkaplus · lazienkaplus.pl ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.ikea.com/pl/pl/p/branaes-kosz-na-bielizne-rattan-20214731/"><img src="z_l14.jpg"></a>
+  <div class="opis"><b class="id">l14</b> Kosz na pranie BRANÄS rattan 80 l</div>
+  <div class="meta"><span class="cena">159 zł</span><span>× 1</span><span>41×41×60</span></div>
+  <div class="link"><a href="https://www.ikea.com/pl/pl/p/branaes-kosz-na-bielizne-rattan-20214731/">IKEA · ikea.com ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.ikea.com/pl/pl/p/toftbo-dywanik-lazienkowy-bezowy-60610263/"><img src="z_l15.jpg"></a>
+  <div class="opis"><b class="id">l15</b> Dywanik TOFTBO 50×80 beżowy</div>
+  <div class="meta"><span class="cena">29,99 zł</span><span>× 1</span><span>50×80</span></div>
+  <div class="link"><a href="https://www.ikea.com/pl/pl/p/toftbo-dywanik-lazienkowy-bezowy-60610263/">IKEA · ikea.com ↗</a></div>
+</div><div class="karta">
+  <a href="https://kolory-swiatla.pl/lampy-sufitowe-w-stylu-skandynawskim/markslojd-ronda-sufitowa-1l-bialy-mosiadz-ip44-109030.html"><img src="z_l16.jpg"></a>
+  <div class="opis"><b class="id">l16</b> Plafon Markslöjd Ronda IP44, mosiądz + szkło mrożone</div>
+  <div class="meta"><span class="cena">230,40 zł</span><span>× 1</span><span>Ø19×22,5</span></div>
+  <div class="link"><a href="https://kolory-swiatla.pl/lampy-sufitowe-w-stylu-skandynawskim/markslojd-ronda-sufitowa-1l-bialy-mosiadz-ip44-109030.html">kolory-swiatla.pl · kolory-swiatla.pl ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.ceneo.pl/50202922"><img src="z_l17.jpg"></a>
+  <div class="opis"><b class="id">l17</b> Łącznik pralka–suszarka WPRO SKS101 z wysuwaną półką (tylko wariant A)</div>
+  <div class="meta"><span class="cena">od 189,98 zł</span><span>× 1</span><span>do 60×60</span></div>
+  <div class="link"><a href="https://www.ceneo.pl/50202922">Ceneo · ceneo.pl ↗</a></div>
+</div></div><h2 class="pokoj">Podłoga</h2><div class="karty"><div class="karta">
+  <a href="https://www.abra-meble.pl/panele-podlogowe-wodoodporne-jodelka-dab-honey-8mm-ac5-herringbone-wr-63267"><img src="z_f01.jpg"></a>
+  <div class="opis"><b class="id">f01</b> Laminat Dąb Honey Herringbone WR 8 mm AC5 (jodełka)</div>
+  <div class="meta"><span class="cena">82,95 zł/m²</span><span>× ok. 46 m² + 10–15%</span><span>8 mm</span></div>
+  <div class="link"><a href="https://www.abra-meble.pl/panele-podlogowe-wodoodporne-jodelka-dab-honey-8mm-ac5-herringbone-wr-63267">Abra · abra-meble.pl ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.castorama.pl/panele-podlogowe-laminowane-wodoodporne-goodhome-dab-bursztynowy-jodelka-ac4-1-20-m2/5063022950345_CAPL.prd"><img src="z_f02.jpg"></a>
+  <div class="opis"><b class="id">f02</b> Laminat GoodHome Dąb Bursztynowy jodełka AC4</div>
+  <div class="meta"><span class="cena">79,98 zł/m²</span><span>× alternatywa</span><span>655×131×8</span></div>
+  <div class="link"><a href="https://www.castorama.pl/panele-podlogowe-laminowane-wodoodporne-goodhome-dab-bursztynowy-jodelka-ac4-1-20-m2/5063022950345_CAPL.prd">Castorama · castorama.pl ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.castorama.pl/panele-podlogowe-winylowe-barlinek-spc-dab-vero-jodelka-4-1-mm-1-47-m2/5906737914496_CAPL.prd"><img src="z_f03.jpg"></a>
+  <div class="opis"><b class="id">f03</b> SPC Barlinek Dąb Vero jodełka 4+1 mm</div>
+  <div class="meta"><span class="cena">108 zł/m²</span><span>× alternatywa</span><span>639,5×127,9×5</span></div>
+  <div class="link"><a href="https://www.castorama.pl/panele-podlogowe-winylowe-barlinek-spc-dab-vero-jodelka-4-1-mm-1-47-m2/5906737914496_CAPL.prd">Castorama · castorama.pl ↗</a></div>
+</div><div class="karta">
+  <a href="https://arbiton.com/pl/panele-winylowe-arbiton-db-amaron-hb-da158-dab-harlow"><img src="z_f04.jpg"></a>
+  <div class="opis"><b class="id">f04</b> LVT klejony Arbiton DB Amaron HB Dąb Harlow (najlepszy bez listew)</div>
+  <div class="meta"><span class="cena">119 zł/m²</span><span>× alternatywa</span><span>616×154×2,5</span></div>
+  <div class="link"><a href="https://arbiton.com/pl/panele-winylowe-arbiton-db-amaron-hb-da158-dab-harlow">Arbiton · arbiton.com ↗</a></div>
+</div><div class="karta">
+  <a href="https://fspro.pl/catalog/listwa-przypodlogowa-szczelinowa-aluminiowa-f12015"><img src="z_f05.jpg"></a>
+  <div class="opis"><b class="id">f05</b> Listwa podtynkowa (zamiast listwy) FSPRO F1.2015</div>
+  <div class="meta"><span class="cena">24 zł/mb</span><span>× ok. 70 mb</span></div>
+  <div class="link"><a href="https://fspro.pl/catalog/listwa-przypodlogowa-szczelinowa-aluminiowa-f12015">FSPRO · fspro.pl ↗</a></div>
+</div></div></section>
+<section class="strona tekst">
+  <h2>Budżet</h2>
+  <table class="tab budzet">
+    <tr><th>pomieszczenie</th><th class="r">pozycji</th><th class="r">meble i materiały</th><th class="r">RTV/AGD (przykład)</th></tr><tr><td>Salon</td><td class="r">13</td><td class="r">7 314 zł</td><td class="r">9 800 zł</td></tr><tr><td>Barek</td><td class="r">4</td><td class="r">1 571 zł</td><td class="r">–</td></tr><tr><td>Kuchnia</td><td class="r">15</td><td class="r">11 342 zł</td><td class="r">8 995 zł</td></tr><tr><td>Przedpokój</td><td class="r">5</td><td class="r">2 865 zł</td><td class="r">–</td></tr><tr><td>Sypialnia</td><td class="r">7</td><td class="r">5 731 zł</td><td class="r">1 399 zł</td></tr><tr><td>Biuro</td><td class="r">6</td><td class="r">2 520 zł</td><td class="r">–</td></tr><tr><td>Łazienka</td><td class="r">16</td><td class="r">11 469 zł</td><td class="r">–</td></tr><tr><td>Podłoga</td><td class="r">5</td><td class="r">5 993 zł</td><td class="r">–</td></tr>
+    <tr class="suma"><td>Razem</td><td class="r">71</td><td class="r">48 805 zł</td><td class="r">20 194 zł</td></tr>
+  </table>
+  <p class="drobne">Razem z RTV/AGD: 68 999 zł. RTV/AGD to przykłady do budżetu – model wybierzecie sami.
+  Pralka, suszarka i biurka już są – poza budżetem. Względem wersji z 09.12 (76 875 zł) taniej o 7 876 zł:
+  fronty laminat zamiast forniru, barek zamiast stołu z 4 krzesłami, ławka zamiast 2 szaf PAX, tańszy zestaw prysznicowy, plafon i krzesła biurowe.</p>
+  <h2>Uwagi</h2>
+  <ul class="uwagi"><li>Ceny z 10.12.2026, sprawdzone na stronach sklepów; mogą się zmienić. Budżet nie obejmuje robocizny (poza montażem klimatyzacji).</li><li>Łazienka, wariant A: pralka i suszarka w słupku (łącznik WPRO) przy odpływie L9 i wodzie L8b, grzejnik drabinkowy przesunięty o 50 cm w prawo. Grzejnik jest na wspólnej instalacji c.o., więc potrzebna pisemna zgoda spółdzielni, zrzut wody z pionu (zwykle płatny wg cennika spółdzielni, ok. 100–500 zł), przełożenie podzielnika ciepła i prace poza sezonem grzewczym (najwcześniej wiosna). Sama robota: ok. 900–2000 zł (źródła: trolek90.pl, zleca.pl, wykonczony.pl).</li><li>Łazienka, wariant B (jeśli spółdzielnia nie zgodzi się na przesunięcie): grzejnik zostaje, pod nim sama pralka 60×60×85 (31 cm luzu do grzejnika), bez suszarki i bez łącznika WPRO; ręcznik na grzejniku, koszyk na pralce.</li><li>Łazienka: jodełka z gresu 15×100 na całej podłodze, także w strefie prysznica – przy odpływie punktowym L7 glazurnik musi dociąć spadki (alternatywa: odpływ liniowy przy ścianie). Ściany w całości trawertyn 60×120, bez zieleni.</li><li>Kuchnia: zabudowa nad zlewem do sufitu. Na dole szafka 60×60, nad nią moduł 60×40 z frontem z plecionki wiedeńskiej, w środku pusty, z wyciętym bokiem od strony kratki wentylacyjnej K7, żeby powietrze swobodnie przechodziło. Przed zamówieniem trzeba to uzgodnić z kominiarzem; jeśli się nie zgodzi, zostaje sama szafka 60×60. Front z plecionką robi Vision of Veneer, terminy od stycznia 2027.</li><li>Półwysep zamiast stołu jest częścią kuchni: ten sam blat EKBACKEN na tej samej wysokości (91 cm), ciągnie się od zabudowy wschodniej. Od strony kuchni stoi szafka METOD 60×37 z frontem orzech, od salonu i od boku lamele orzech, na hokery zostaje ok. 22 cm nawisu.</li><li>Biuro: Wasze biurka (blat jasny dąb, czarna rama) stoją obok siebie pod lewą ścianą, 11 cm od grzejnika. Półki LACK podniesione na 1,8 i 2,1 m, żeby nie zahaczać głową przy pracy na stojąco. Krzesła FLINTAN tylko jeśli nie macie swoich.</li><li>Przedpokój: w narożniku szafa PAX 75 (drzwi orzech + lustro), obok ławka RBS-27 60 cm na buty i wieszak W-2 – do drzwi wejściowych zostaje 6 cm. Ławka zasłania dolną skrzynkę P4, a płaszcze częściowo górną P3: przy odczycie ławkę się odsuwa. Ławka i wieszak do zamówienia w konfiguratorze (orzech, siedzisko ecru, haczyki stare złoto).</li><li>Sypialnia: projektor na półce nad zagłówkiem, obraz ok. 240×135 cm (108″) na wschodniej ścianie – ścianę zostawić gładką, matową, jasną.</li><li>Model 3D vs produkt: NIVARO ma w rzeczywistości otwartą środkową wnękę (w modelu 3 fronty), fotel DUCO ma pionowe przeszycia, półka Cusko ma 60 cm (w modelu 80 cm) i jest tylko w sklepach stacjonarnych Castoramy.</li><li>Klimatyzacja w bloku: zwykle potrzebna zgoda wspólnoty/spółdzielni na jednostkę zewnętrzną – zapytać przed zamówieniem montażu.</li><li>Fronty qood.design (laminat EGGER orzech) robione na wymiar do korpusów METOD, także front półwyspu, minimalne zamówienie 1500 zł, realizacja do 4 tyg. + 2 tyg. przerwy świątecznej. Panel LYSEKIL chwilowo niedostępny w IKEA Łódź.</li><li>Plakaty, rośliny, książki, świeczniki i tekstylia drobne to dekoracje ogólnodostępne (IKEA, H&amp;M Home, Desenio, Castorama) – nie liczone w budżecie.</li></ul>
+</section>
+<section class="strona tekst">
+  <h2>Fachowcy – Łódź i okolice</h2>
+  <table class="tab firmy">
+    <tr><th>firma</th><th>telefon</th><th>www / e-mail</th><th>adres</th></tr><tr class="kat"><td colspan="4">Podłogi / jodełka</td></tr><tr><td><a href="https://fixparkiet.pl/">FIX Parkiet (FLOW Artur Rapalski)</a></td><td class="nw">+48 519 596 006</td><td>fixparkiet.pl<br><small>kontakt@fixparkiet.pl</small></td><td>Lutomierska 125/33, Łódź</td></tr><tr><td><a href="https://bergierparkiety.eu/ukladanie-parkietow-lodz/">Bergier Parkiety</a></td><td class="nw">+48 601 965 068</td><td>bergierparkiety.eu<br><small>m.bergier42@wp.pl</small></td><td>Wacława 4, Zofiówka</td></tr><tr><td><a href="https://parkietu.pl">Parkieciarstwo Krzysztof Węgierski</a></td><td class="nw">503 772 556</td><td>parkietu.pl<br><small>kontakt@parkietu.pl</small></td><td>Górska 4, Łódź</td></tr><tr><td><a href="https://komfort.pl/st/uslugi-lokalnie/lodzkie/lodz/podlogi">Komfort Łódź (montaż od 39 zł/m²)</a></td><td class="nw">42 21 44 500</td><td>komfort.pl<br><small></small></td><td>al. Włókniarzy 236</td></tr><tr><td><a href="https://muvin.pl/podlogi-lodz/">MUV.in salon podłóg</a></td><td class="nw">512 446 262</td><td>muvin.pl<br><small>kontakt@muvin.pl</small></td><td>Piotrkowska 275</td></tr><tr class="kat"><td colspan="4">Wykończenia pod klucz</td></tr><tr><td><a href="https://wsbudownictwo.pl/">WS Budownictwo sp. z o.o.</a></td><td class="nw">+48 575 363 536</td><td>wsbudownictwo.pl<br><small>biuro@wsbud.pl</small></td><td>Narutowicza 12/105, Łódź</td></tr><tr><td><a href="https://remontyan-vi.pl/">An-Vi Adam Tomczyk</a></td><td class="nw">+48 663 666 701</td><td>remontyan-vi.pl<br><small>biuro@an-vi.pl</small></td><td>Długosza 28/2U, Łódź</td></tr><tr><td><a href="https://glazdekor.pl/wykonczenia-wnetrz-lodz/">Glazdekor</a></td><td class="nw">+48 533 321 342</td><td>glazdekor.pl<br><small>kontakt@glazdekor.pl</small></td><td>Bartoka 15/14, Łódź</td></tr><tr><td><a href="https://ce-mar.pl/">CE-MAR</a></td><td class="nw">693 551 042</td><td>ce-mar.pl<br><small>biuro@ce-mar.pl</small></td><td>Piłsudskiego 9/3, Konstantynów Łódzki</td></tr><tr class="kat"><td colspan="4">Meble i kuchnie na wymiar</td></tr><tr><td><a href="https://kontrameble.pl/">KONTRA s.c.</a></td><td class="nw">+48 517 871 040</td><td>kontrameble.pl<br><small>kontra@kontrameble.pl</small></td><td>Urzędnicza 36, Łódź</td></tr><tr><td><a href="https://kuchnieperfekt.pl/o-nas">Kuchnie Perfekt (PHU Perfekt)</a></td><td class="nw">+48 881 713 406</td><td>kuchnieperfekt.pl<br><small>perfektinflancka@gmail.com</small></td><td>Inflancka 100, Łódź</td></tr><tr><td><a href="http://lineastudiokuchni.pl/kontakt">Linea Studio Kuchni</a></td><td class="nw">+48 607 520 979</td><td>lineastudiokuchni.pl<br><small></small></td><td>Rokicińska 46, Łódź</td></tr><tr><td><a href="https://www.komandor.pl/kuchnie-na-wymiar-lodz">Komandor salon</a></td><td class="nw">691 542 443</td><td>komandor.pl<br><small></small></td><td>Pojezierska 95d, Łódź</td></tr><tr class="kat"><td colspan="4">Klimatyzacja</td></tr><tr><td><a href="https://arctic-klimat.pl/klimatyzacja/">Arctic Klimat (Daikin, Mitsubishi…) montaż 1–2 tys. netto</a></td><td class="nw">42 279 40 20</td><td>arctic-klimat.pl<br><small>biuro@arctic-klimat.pl</small></td><td>Liściasta 17, Łódź</td></tr><tr><td><a href="https://klimac.com.pl/klimatyzacja-lodz/">KLIMAC Maciej Krajewski</a></td><td class="nw">692 461 517</td><td>klimac.com.pl<br><small>kontakt@klimac.com.pl</small></td><td>Falista 181/55, Łódź</td></tr><tr><td><a href="https://www.klimawent-lodz.pl/">Klima-Went Dominik Gruchot</a></td><td class="nw">+48 728 535 501</td><td>klimawent-lodz.pl<br><small></small></td><td>–</td></tr><tr class="kat"><td colspan="4">Projektanci (opcjonalnie)</td></tr><tr><td><a href="https://stojakstudio.com/cennik/">Stojak Studio (od 110 zł/m²)</a></td><td class="nw">+48 505 156 336</td><td>stojakstudio.com<br><small>kontakt@stojakstudio.com</small></td><td>Łódź</td></tr><tr><td><a href="https://incredesign.pl/oferta-projektow-i-wizualizacji/">Incre Design (od 85/180 zł/m²)</a></td><td class="nw">+48 725 070 679</td><td>incredesign.pl<br><small>incre.biuro@gmail.com</small></td><td>Byszewy k. Łodzi</td></tr>
+  </table>
+  <p class="drobne">Więcej ofert z opiniami: <a href="https://www.oferteo.pl/ukladanie-paneli/lodz">oferteo.pl/ukladanie-paneli/lodz</a> · <a href="https://www.oferteo.pl/wykonczenia-wnetrz/lodz">oferteo.pl/wykonczenia-wnetrz/lodz</a> · <a href="https://www.oferteo.pl/klimatyzacja/lodz">oferteo.pl/klimatyzacja/lodz</a> · <a href="https://fixly.pl/kategoria/ukladanie-paneli/lodz">fixly.pl/kategoria/ukladanie-paneli/lodz</a> · <a href="https://fixly.pl/kategoria/wykonczenie-pod-klucz/lodz">fixly.pl/kategoria/wykonczenie-pod-klucz/lodz</a></p>
+  <p class="drobne">Kolejność prac pod brak listew: elektryka i hydraulika → profile podtynkowe FSPRO → tynk/gładź →
+  łazienka i zellige → podłoga → kuchnia i zabudowy PAX → malowanie poprawki → klimatyzacja → meble.</p>
+</section></body></html>

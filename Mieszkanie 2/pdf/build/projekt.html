@@ -1,0 +1,464 @@
+<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><title>Mieszkanie nr 98 – projekt</title><style>@page { size: A4; margin: 12mm 13mm; }
+:root {
+  --grafit: #2e2e2c;
+  --dab: #a9824f;
+  --jasny: #f2f0ec;
+  --szary: #6d6a65;
+  --linia: #e1ddd6;
+  --akcent: #4a5a63;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: 'Ubuntu Sans', 'Noto Sans', sans-serif;
+  font-size: 9.6pt;
+  line-height: 1.42;
+  color: var(--grafit);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+a { color: var(--akcent); text-decoration: none; }
+h1, h2, h3 { font-family: 'Ubuntu Sans', 'Noto Sans', sans-serif; font-weight: 600; color: var(--grafit); margin: 0; letter-spacing: -.01em; }
+h2 { font-size: 18pt; margin: 0 0 3mm; }
+h3 { font-size: 12pt; margin: 5mm 0 2mm; color: var(--akcent); }
+p { margin: 0 0 2.6mm; }
+small { color: var(--szary); font-size: 7.8pt; }
+
+.strona { height: 271mm; overflow: hidden; break-after: page; position: relative; }
+
+.okladka { display: flex; flex-direction: column; gap: 5mm; }
+.okladka .kicker { text-transform: uppercase; letter-spacing: .18em; font-size: 8pt; color: var(--dab); margin-bottom: 2mm; font-weight: 600; }
+.okladka h1 { font-size: 40pt; line-height: 1.02; font-weight: 700; }
+.okladka h1 em { font-style: normal; color: var(--dab); font-weight: 400; }
+.okladka .lead { font-size: 11pt; max-width: 160mm; color: var(--szary); margin-top: 3mm; }
+.okladka .hero { width: 100%; height: 118mm; object-fit: cover; border-radius: 2mm; }
+.liczby { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; }
+.liczby div { background: var(--jasny); border-radius: 2mm; padding: 3mm 3.5mm; }
+.liczby b { display: block; font-weight: 700; font-size: 16pt; color: var(--grafit); }
+.liczby span { font-size: 7.8pt; color: var(--szary); line-height: 1.3; display: block; }
+.paleta { display: flex; gap: 4mm; flex-wrap: wrap; font-size: 7.8pt; color: var(--szary); }
+.paleta .sw { display: flex; align-items: center; gap: 1.6mm; }
+.paleta i { width: 5mm; height: 5mm; border-radius: 50%; display: inline-block; border: .2mm solid #0003; }
+.spis { columns: 3; margin: 0; padding-left: 5mm; font-size: 9pt; color: var(--grafit); }
+
+.render { display: flex; flex-direction: column; justify-content: space-between; }
+.render figure { margin: 0; }
+.render img { width: 100%; display: block; border-radius: 1.5mm; }
+.render figcaption { font-size: 8.6pt; color: var(--szary); padding: 1.6mm 0 0; }
+.render.para figure img { height: 123mm; object-fit: cover; }
+.render.siatka { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr 1fr; gap: 5mm 4mm; }
+.render.siatka h2 { grid-column: 1 / -1; }
+.render.siatka figure { display: flex; flex-direction: column; min-height: 0; }
+.render.siatka img { flex: 1; min-height: 0; object-fit: contain; background: #f4f3f1; }
+
+.plan { display: flex; flex-direction: column; }
+.plan img { flex: 1; min-height: 0; width: 100%; object-fit: contain; }
+.plan p { font-size: 8.4pt; color: var(--szary); margin-top: 2mm; }
+
+.tab { width: 100%; border-collapse: collapse; margin: 1mm 0 4mm; font-size: 8.8pt; }
+.tab th { text-align: left; font-weight: 500; color: var(--szary); font-size: 7.6pt; text-transform: uppercase; letter-spacing: .06em; border-bottom: .3mm solid var(--grafit); padding: 1.4mm 2mm; }
+.tab td { border-bottom: .2mm solid var(--linia); padding: 1.4mm 2mm; vertical-align: top; }
+.tab .r, .tab th.r { text-align: right; }
+.nw { white-space: nowrap; }
+
+.dzial { font-size: 24pt; margin-bottom: 2mm; }
+.produkty h2.pokoj { font-size: 14pt; margin: 4mm 0 2.5mm; padding-bottom: 1mm; border-bottom: .3mm solid var(--linia); break-after: avoid; }
+.karty { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.6mm; }
+.karta { break-inside: avoid; border: .2mm solid var(--linia); border-radius: 1.5mm; padding: 1.6mm; display: flex; flex-direction: column; gap: 1mm; }
+.karta img { width: 100%; height: 30mm; object-fit: cover; object-position: top; display: block; border-radius: 1mm; }
+.karta .brak { height: 30mm; background: var(--jasny); display: flex; align-items: center; justify-content: center; color: var(--szary); font-size: 8pt; border-radius: 1mm; }
+.karta .opis { font-size: 7.8pt; line-height: 1.28; min-height: 2.6em; }
+.karta .id { color: var(--dab); font-weight: 700; margin-right: .6mm; }
+.karta .meta { display: flex; flex-wrap: wrap; gap: .6mm 2mm; font-size: 7.2pt; color: var(--szary); }
+.karta .cena { color: var(--grafit); font-weight: 700; font-size: 8.4pt; }
+.karta .link { font-size: 7pt; margin-top: auto; }
+.karta .tag { display: inline-block; margin-left: 1.2mm; padding: 0 1.4mm; border-radius: 1mm; background: var(--jasny); color: var(--dab); font-size: 6.8pt; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; vertical-align: 1px; }
+.produkty { break-after: page; }
+
+.budzet tr.suma td { font-weight: 700; border-top: .4mm solid var(--grafit); border-bottom: none; font-size: 10.5pt; }
+.drobne { font-size: 8.2pt; color: var(--szary); }
+.uwagi { padding-left: 4.5mm; margin: 0; font-size: 8.2pt; line-height: 1.36; }
+.uwagi li { margin-bottom: 1.1mm; }
+.tekst.luzna { height: auto; overflow: visible; }
+.tekst .tab { font-size: 8.4pt; margin-bottom: 2.5mm; }
+.tekst .tab td { padding: 1.05mm 2mm; }
+.tekst h3 { margin-top: 3mm; }
+</style></head><body>
+<section class="strona okladka">
+  <div class="tyt">
+    <p class="kicker">Projekt wnętrza · mieszkanie nr 98 · 12.12.2026</p>
+    <h1>Mieszkanie nr 98<br><em>pod wynajem</em></h1>
+    <p class="lead">Prosty, jasny standard, który łatwo utrzymać: białe fronty, jasny dąb na podłodze i blacie,
+    szare tkaniny, czarne uchwyty. Wszystko to istniejące produkty z polskich sklepów (IKEA, Castorama, MediaMarkt) – z linkiem i ceną.</p>
+  </div>
+  <img class="hero" src="01_salon.jpg">
+  <div class="liczby">
+    <div><b>22 525 zł</b><span>meble i materiały<br>+ 4 621 zł RTV/AGD</span></div>
+    <div><b>10–17 tys. zł</b><span>robocizna<br>(stawki Łódź 2026)</span></div>
+    <div><b>68</b><span>pozycji z linkami<br>i zrzutami stron</span></div>
+    <div><b>~40,5 m²</b><span>podłogi w pokojach,<br>przedpokoju i łazience</span></div>
+  </div>
+  <div class="paleta"><div class="sw"><i style="background:#f7f6f3"></i>biel</div><div class="sw"><i style="background:#d2b48c"></i>jasny dąb</div><div class="sw"><i style="background:#bdb9b2"></i>szary len</div><div class="sw"><i style="background:#ece6da"></i>kremowe dodatki</div><div class="sw"><i style="background:#4a4a48"></i>antracyt</div><div class="sw"><i style="background:#1d1d1b"></i>czarne uchwyty</div></div>
+  <ol class="spis">
+    <li>Wizualizacje wnętrz</li><li>Przekroje 3D i rzuty</li><li>Ściany z instalacjami</li>
+    <li>Lista zakupów</li><li>Budżet i robocizna</li><li>Uwagi do sprawdzenia</li>
+  </ol>
+</section><section class="strona render para"><figure><img src="01_salon.jpg"><figcaption>Pokój dzienny: sofa rozkładana GRÄLVIKEN (dodatkowe spanie 140×195), stolik LACK, dywan, wyjście na balkon</figcaption></figure><figure><img src="02_salon_tv.jpg"><figcaption>Pokój od balkonu: TV 43″ na szafce LACK, w tle aneks ze stołem VIHALS i drzwi wejściowe</figcaption></figure></section><section class="strona render para"><figure><img src="03_kuchnia.jpg"><figcaption>Aneks: METOD w L, białe fronty, blat jasny dąb, czarne uchwyty; nad okapem pusto – kratka wentylacyjna odkryta</figcaption></figure><figure><img src="04_przedpokoj.jpg"><figcaption>Przedpokój: lustro NISSEDAL na szachcie, wieszak TJUSIG, szafka na buty BISSA przy drzwiach</figcaption></figure></section><section class="strona render para"><figure><img src="05_sypialnia.jpg"><figcaption>Sypialnia: łóżko BRIMNES 160×200 z szufladami, dwa stoliki nocne, zasłony MERETE</figcaption></figure><figure><img src="06_sypialnia_szafa.jpg"><figcaption>Sypialnia: szafa PAX 200 (4 drzwi) przy ścianie łazienki</figcaption></figure></section><section class="strona render para"><figure><img src="07_lazienka.jpg"><figcaption>Łazienka: wanna 170×70 z parawanem, szafka z umywalką ENHET/TVÄLLEN, białe płytki 30×60 do 2 m</figcaption></figure><figure><img src="08_lazienka_wc_pralka.jpg"><figcaption>Łazienka: pralka slim (gł. 45 cm) obok WC kompakt, grzejnik drabinkowy</figcaption></figure></section><section class="strona render siatka"><h2>Przekroje 3D z meblami</h2><figure><img src="20_3D_pd_zach.jpg"><figcaption>Od południowego zachodu</figcaption></figure><figure><img src="21_3D_pd_wsch.jpg"><figcaption>Od południowego wschodu</figcaption></figure><figure><img src="22_3D_pn_wsch.jpg"><figcaption>Od północnego wschodu</figcaption></figure><figure><img src="23_3D_pn_zach.jpg"><figcaption>Od północnego zachodu</figcaption></figure></section><section class="strona plan"><h2>Rzut z meblami</h2><img src="rzut_meble.jpg"></section><section class="strona plan"><h2>Rzut z wymiarami rzeczywistymi</h2><img src="rzut_wymiary.jpg">
+<p>Wymiary w cm, z kartek. Wysokość pomieszczeń 257 cm, podciąg (linia przerywana) – spód na 230 cm. Pełny zestaw 15 widoków ścian i 6 widoków 3D: folder rendery/wymiary.</p></section><section class="strona render siatka"><h2>Ściany z instalacjami</h2><figure><img src="elewacja_K1.jpg"><figcaption>Aneks – ściana z płytą i okapem: kratka K3 zostaje odkryta</figcaption></figure><figure><img src="elewacja_K2.jpg"><figcaption>Aneks – ściana ze zlewem: woda i odpływ pod szafką zlewową</figcaption></figure><figure><img src="elewacja_L1.jpg"><figcaption>Łazienka – wanna, umywalka, szacht</figcaption></figure><figure><img src="elewacja_L2.jpg"><figcaption>Łazienka – WC i pralka</figcaption></figure></section><section class="produkty"><h1 class="dzial">Lista zakupów</h1><h2 class="pokoj">Pokój dzienny</h2><div class="karty"><div class="karta">
+  <a href="https://www.ikea.com/pl/pl/p/graelviken-sofa-3-osobowa-rozkladana-szary-70340567/"><img src="z_s01.jpg"></a>
+  <div class="opis"><b class="id">s01</b> Sofa GRÄLVIKEN 3-os. rozkładana, szara (spanie 140×195)</div>
+  <div class="meta"><span class="cena">1 699 zł</span><span>× 1</span><span>225×93×74</span><span>= 1 699 zł</span></div>
+  <div class="link"><a href="https://www.ikea.com/pl/pl/p/graelviken-sofa-3-osobowa-rozkladana-szary-70340567/">IKEA · ikea.com ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.ikea.com/pl/pl/p/lack-stolik-kawowy-bialy-90449905/"><img src="z_s02.jpg"></a>
+  <div class="opis"><b class="id">s02</b> Stolik kawowy LACK, biały</div>
+  <div class="meta"><span class="cena">99,99 zł</span><span>× 1</span><span>90×55×45</span><span>= 100 zł</span></div>
+  <div class="link"><a href="https://www.ikea.com/pl/pl/p/lack-stolik-kawowy-bialy-90449905/">IKEA · ikea.com ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.ikea.com/pl/pl/p/lack-szafka-pod-tv-bialy-30498890/"><img src="z_s03.jpg"></a>
+  <div class="opis"><b class="id">s03</b> Szafka pod TV LACK, biała</div>
+  <div class="meta"><span class="cena">179 zł</span><span>× 1</span><span>120×35×36</span><span>= 179 zł</span></div>
+  <div class="link"><a href="https://www.ikea.com/pl/pl/p/lack-szafka-pod-tv-bialy-30498890/">IKEA · ikea.com ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.ikea.com/pl/pl/p/lokaltag-dywan-z-krotkim-wlosiem-bezowy-szary-10623220/"><img src="z_s04.jpg"></a>
+  <div class="opis"><b class="id">s04</b> Dywan LOKALTÅG, krótkie włosie, beżowy/szary</div>
+  <div class="meta"><span class="cena">249 zł</span><span>× 1</span><span>160×230</span><span>= 249 zł</span></div>
+  <div class="link"><a href="https://www.ikea.com/pl/pl/p/lokaltag-dywan-z-krotkim-wlosiem-bezowy-szary-10623220/">IKEA · ikea.com ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.ikea.com/pl/pl/p/merete-zaslony-zacieniajace-1-para-bialy-z-oczkami-90046843/"><img src="z_s05.jpg"></a>
+  <div class="opis"><b class="id">s05</b> Zasłony zaciemniające MERETE, białe, z oczkami – para (balkon + sypialnia)</div>
+  <div class="meta"><span class="cena">199 zł</span><span>× 2</span><span>2×145×300</span><span>= 398 zł</span></div>
+  <div class="link"><a href="https://www.ikea.com/pl/pl/p/merete-zaslony-zacieniajace-1-para-bialy-z-oczkami-90046843/">IKEA · ikea.com ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.ikea.com/pl/pl/p/hugad-kombinacja-karniszy-z-mocowaniami-do-sciany-sufitu-z-koncowkami-czarny-s89634089/"><img src="z_s06.jpg"></a>
+  <div class="opis"><b class="id">s06</b> Karnisz HUGAD 210–385 cm, czarny (drzwi balkonowe)</div>
+  <div class="meta"><span class="cena">70 zł</span><span>× 1</span><span>210–385</span><span>= 70 zł</span></div>
+  <div class="link"><a href="https://www.ikea.com/pl/pl/p/hugad-kombinacja-karniszy-z-mocowaniami-do-sciany-sufitu-z-koncowkami-czarny-s89634089/">IKEA · ikea.com ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.ikea.com/pl/pl/p/skurup-lampa-wiszaca-czarny-80407114/"><img src="z_s08.jpg"></a>
+  <div class="opis"><b class="id">s08</b> Lampa wisząca SKURUP, czarna (pokój + nad stołem)</div>
+  <div class="meta"><span class="cena">59,99 zł</span><span>× 2</span><span>Ø38×29</span><span>= 120 zł</span></div>
+  <div class="link"><a href="https://www.ikea.com/pl/pl/p/skurup-lampa-wiszaca-czarny-80407114/">IKEA · ikea.com ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.ikea.com/pl/pl/p/tagarp-lampa-podlogowa-do-czytania-czarny-bialy-40486387/"><img src="z_s09.jpg"></a>
+  <div class="opis"><b class="id">s09</b> Lampa podłogowa TÅGARP, czarna/biała</div>
+  <div class="meta"><span class="cena">69,99 zł</span><span>× 1</span><span>wys. 178</span><span>= 70 zł</span></div>
+  <div class="link"><a href="https://www.ikea.com/pl/pl/p/tagarp-lampa-podlogowa-do-czytania-czarny-bialy-40486387/">IKEA · ikea.com ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.ikea.com/pl/pl/p/gunnemor-pled-kremowy-szarobezowy-10515466/"><img src="z_s10.jpg"></a>
+  <div class="opis"><b class="id">s10</b> Pled GUNNEMOR, kremowy/szarobeżowy</div>
+  <div class="meta"><span class="cena">39,99 zł</span><span>× 1</span><span>130×170</span><span>= 40 zł</span></div>
+  <div class="link"><a href="https://www.ikea.com/pl/pl/p/gunnemor-pled-kremowy-szarobezowy-10515466/">IKEA · ikea.com ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.ikea.com/pl/pl/p/svartpoppel-poszewka-kremowy-60543004/"><img src="z_s11.jpg"></a>
+  <div class="opis"><b class="id">s11</b> Poszewka SVARTPOPPEL, kremowa (wkład osobno)</div>
+  <div class="meta"><span class="cena">15,99 zł</span><span>× 2</span><span>50×50</span><span>= 32 zł</span></div>
+  <div class="link"><a href="https://www.ikea.com/pl/pl/p/svartpoppel-poszewka-kremowy-60543004/">IKEA · ikea.com ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.ikea.com/pl/pl/p/zamioculcas-roslina-doniczkowa-palma-aroid-50598681/"><img src="z_s12.jpg"></a>
+  <div class="opis"><b class="id">s12</b> Roślina ZAMIOCULCAS (tylko w sklepie)</div>
+  <div class="meta"><span class="cena">49,99 zł</span><span>× 2</span><span>Ø17, wys. 55</span><span>= 100 zł</span></div>
+  <div class="link"><a href="https://www.ikea.com/pl/pl/p/zamioculcas-roslina-doniczkowa-palma-aroid-50598681/">IKEA · ikea.com ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.ikea.com/pl/pl/p/solhetta-zarowka-led-e27-806-lumenow-mozna-przyciemniac-kula-opalowa-biel-60583924/"><img src="z_s13.jpg"></a>
+  <div class="opis"><b class="id">s13</b> Żarówka LED SOLHETTA E27 806 lm, 2 szt.</div>
+  <div class="meta"><span class="cena">16,99 zł</span><span>× 5</span><span>2700 K</span><span>= 85 zł</span></div>
+  <div class="link"><a href="https://www.ikea.com/pl/pl/p/solhetta-zarowka-led-e27-806-lumenow-mozna-przyciemniac-kula-opalowa-biel-60583924/">IKEA · ikea.com ↗</a></div>
+</div></div><h2 class="pokoj">Aneks kuchenny i jadalnia</h2><div class="karty"><div class="karta">
+  <a href="https://www.ikea.com/pl/pl/p/metod-narozna-szafka-stojaca-bialy-40596748/"><img src="z_k01.jpg"></a>
+  <div class="opis"><b class="id">k01</b> METOD szafka narożna 88×88 + drzwi narożne VEDDINGE + zawias 153° + półka</div>
+  <div class="meta"><span class="cena">550 zł</span><span>× 1</span><span>88×88×80</span><span>= 550 zł</span></div>
+  <div class="link"><a href="https://www.ikea.com/pl/pl/p/metod-narozna-szafka-stojaca-bialy-40596748/">IKEA · ikea.com ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.ikea.com/pl/pl/p/metod-maximera-sza-stj-na-plyt-piek-z-szuf-bialy-veddinge-bialy-s59004402/"><img src="z_k02.jpg"></a>
+  <div class="opis"><b class="id">k02</b> METOD/MAXIMERA szafka na płytę i piekarnik z szufladą, VEDDINGE</div>
+  <div class="meta"><span class="cena">510 zł</span><span>× 1</span><span>60×60×80</span><span>= 510 zł</span></div>
+  <div class="link"><a href="https://www.ikea.com/pl/pl/p/metod-maximera-sza-stj-na-plyt-piek-z-szuf-bialy-veddinge-bialy-s59004402/">IKEA · ikea.com ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.ikea.com/pl/pl/p/metod-szafka-pod-zlew-bialy-veddinge-bialy-s69464304/"><img src="z_k03.jpg"></a>
+  <div class="opis"><b class="id">k03</b> METOD szafka pod zlew, VEDDINGE</div>
+  <div class="meta"><span class="cena">350 zł</span><span>× 1</span><span>60×60×80</span><span>= 350 zł</span></div>
+  <div class="link"><a href="https://www.ikea.com/pl/pl/p/metod-szafka-pod-zlew-bialy-veddinge-bialy-s69464304/">IKEA · ikea.com ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.ikea.com/pl/pl/p/foerbaettra-cokol-bialy-40327505/"><img src="z_k04.jpg"></a>
+  <div class="opis"><b class="id">k04</b> Nogi METOD 8 cm (12 szt.) + cokół FÖRBÄTTRA ×2</div>
+  <div class="meta"><span class="cena">310 zł</span><span>× 1</span><span>220×8</span><span>= 310 zł</span></div>
+  <div class="link"><a href="https://www.ikea.com/pl/pl/p/foerbaettra-cokol-bialy-40327505/">IKEA · ikea.com ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.ikea.com/pl/pl/p/metod-szafka-scienna-z-polkami-2-drzwi-bialy-veddinge-bialy-s39457606/"><img src="z_k05.jpg"></a>
+  <div class="opis"><b class="id">k05</b> METOD szafka ścienna z półkami, 2 drzwi VEDDINGE (narożnik)</div>
+  <div class="meta"><span class="cena">425 zł</span><span>× 1</span><span>80×37×80</span><span>= 425 zł</span></div>
+  <div class="link"><a href="https://www.ikea.com/pl/pl/p/metod-szafka-scienna-z-polkami-2-drzwi-bialy-veddinge-bialy-s39457606/">IKEA · ikea.com ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.ikea.com/pl/pl/p/metod-szafka-scienna-bialy-30205528/"><img src="z_k06.jpg"></a>
+  <div class="opis"><b class="id">k06</b> METOD szafka ścienna 60×80 + drzwi VEDDINGE + zawiasy + półka (nad zlewem)</div>
+  <div class="meta"><span class="cena">295 zł</span><span>× 1</span><span>60×37×80</span><span>= 295 zł</span></div>
+  <div class="link"><a href="https://www.ikea.com/pl/pl/p/metod-szafka-scienna-bialy-30205528/">IKEA · ikea.com ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.ikea.com/pl/pl/p/metod-szyna-do-zawieszania-galwanizowano-60205664/"><img src="z_k07.jpg"></a>
+  <div class="opis"><b class="id">k07</b> Szyna do zawieszania METOD</div>
+  <div class="meta"><span class="cena">45 zł</span><span>× 1</span><span>200 cm</span><span>= 45 zł</span></div>
+  <div class="link"><a href="https://www.ikea.com/pl/pl/p/metod-szyna-do-zawieszania-galwanizowano-60205664/">IKEA · ikea.com ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.ikea.com/pl/pl/p/ekbacken-blat-efekt-jasnego-debu-laminat-50633811/"><img src="z_k08.jpg"></a>
+  <div class="opis"><b class="id">k08</b> Blat EKBACKEN, efekt jasnego dębu</div>
+  <div class="meta"><span class="cena">299 zł</span><span>× 1</span><span>246×63,5×2,8</span><span>= 299 zł</span></div>
+  <div class="link"><a href="https://www.ikea.com/pl/pl/p/ekbacken-blat-efekt-jasnego-debu-laminat-50633811/">IKEA · ikea.com ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.ikea.com/pl/pl/p/vattudalen-zlew-wpuszczany-1-kom-z-ociekarka-stal-nierdz-s69158168/"><img src="z_k09.jpg"></a>
+  <div class="opis"><b class="id">k09</b> Zlew VATTUDALEN 1-kom. z ociekaczem, stal</div>
+  <div class="meta"><span class="cena">309 zł</span><span>× 1</span><span>69×47</span><span>= 309 zł</span></div>
+  <div class="link"><a href="https://www.ikea.com/pl/pl/p/vattudalen-zlew-wpuszczany-1-kom-z-ociekarka-stal-nierdz-s69158168/">IKEA · ikea.com ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.castorama.pl/departments/bateria-kuchenna-piasa-czarna/5063022751997_CAPL.prd"><img src="z_k10.jpg"></a>
+  <div class="opis"><b class="id">k10</b> Bateria kuchenna Piasa, czarna</div>
+  <div class="meta"><span class="cena">118 zł</span><span>× 1</span><span>wys. 43</span><span>= 118 zł</span></div>
+  <div class="link"><a href="https://www.castorama.pl/departments/bateria-kuchenna-piasa-czarna/5063022751997_CAPL.prd">Castorama · castorama.pl ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.castorama.pl/departments/listwa-podszafkowa-led-goodhome-hartog-1260-lm-60-cm/5063022044938_CAPL.prd"><img src="z_k11.jpg"></a>
+  <div class="opis"><b class="id">k11</b> Listwa LED podszafkowa GoodHome Hartog 60 cm</div>
+  <div class="meta"><span class="cena">19,98 zł</span><span>× 2</span><span>60 cm</span><span>= 40 zł</span></div>
+  <div class="link"><a href="https://www.castorama.pl/departments/listwa-podszafkowa-led-goodhome-hartog-1260-lm-60-cm/5063022044938_CAPL.prd">Castorama · castorama.pl ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.ikea.com/pl/pl/p/bagganaes-uchwyt-czarny-80338413/"><img src="z_k12.jpg"></a>
+  <div class="opis"><b class="id">k12</b> Uchwyt BAGGANÄS 143 mm, czarny, 2 szt. (kuchnia, szafy PAX, szafka łazienkowa)</div>
+  <div class="meta"><span class="cena">25 zł</span><span>× 8</span><span>143 mm</span><span>= 200 zł</span></div>
+  <div class="link"><a href="https://www.ikea.com/pl/pl/p/bagganaes-uchwyt-czarny-80338413/">IKEA · ikea.com ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.ikea.com/pl/pl/p/vihals-stol-rozkladany-bialy-90569097/"><img src="z_k13.jpg"></a>
+  <div class="opis"><b class="id">k13</b> Stół rozkładany VIHALS, biały (2–4 os.)</div>
+  <div class="meta"><span class="cena">299 zł</span><span>× 1</span><span>84/120×74</span><span>= 299 zł</span></div>
+  <div class="link"><a href="https://www.ikea.com/pl/pl/p/vihals-stol-rozkladany-bialy-90569097/">IKEA · ikea.com ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.ikea.com/pl/pl/p/teodores-krzeslo-bialy-90350937/"><img src="z_k14.jpg"></a>
+  <div class="opis"><b class="id">k14</b> Krzesło TEODORES, białe</div>
+  <div class="meta"><span class="cena">129 zł</span><span>× 2</span><span>46×54×80</span><span>= 258 zł</span></div>
+  <div class="link"><a href="https://www.ikea.com/pl/pl/p/teodores-krzeslo-bialy-90350937/">IKEA · ikea.com ↗</a></div>
+</div></div><h2 class="pokoj">Przedpokój</h2><div class="karty"><div class="karta">
+  <a href="https://www.ikea.com/pl/pl/p/pax-forsand-szafa-bialy-bialy-s09500649/"><img src="z_p01.jpg"></a>
+  <div class="opis"><b class="id">p01</b> Szafa PAX/FORSAND 100, biała</div>
+  <div class="meta"><span class="cena">950 zł</span><span>× 1</span><span>100×60×236</span><span>= 950 zł</span></div>
+  <div class="link"><a href="https://www.ikea.com/pl/pl/p/pax-forsand-szafa-bialy-bialy-s09500649/">IKEA · ikea.com ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.ikea.com/pl/pl/p/bissa-szafka-na-buty-3-przegrody-bialy-10530259/"><img src="z_p02.jpg"></a>
+  <div class="opis"><b class="id">p02</b> Szafka na buty BISSA, 3 przegrody, biała</div>
+  <div class="meta"><span class="cena">199 zł</span><span>× 1</span><span>49×28×135</span><span>= 199 zł</span></div>
+  <div class="link"><a href="https://www.ikea.com/pl/pl/p/bissa-szafka-na-buty-3-przegrody-bialy-10530259/">IKEA · ikea.com ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.ikea.com/pl/pl/p/nissedal-lustro-czarny-30320321/"><img src="z_p03.jpg"></a>
+  <div class="opis"><b class="id">p03</b> Lustro NISSEDAL, czarna rama (na szachcie)</div>
+  <div class="meta"><span class="cena">129 zł</span><span>× 1</span><span>40×150</span><span>= 129 zł</span></div>
+  <div class="link"><a href="https://www.ikea.com/pl/pl/p/nissedal-lustro-czarny-30320321/">IKEA · ikea.com ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.ikea.com/pl/pl/p/tjusig-wieszak-czarny-80291707/"><img src="z_p04.jpg"></a>
+  <div class="opis"><b class="id">p04</b> Wieszak TJUSIG, czarny</div>
+  <div class="meta"><span class="cena">59,99 zł</span><span>× 1</span><span>19×78</span><span>= 60 zł</span></div>
+  <div class="link"><a href="https://www.ikea.com/pl/pl/p/tjusig-wieszak-czarny-80291707/">IKEA · ikea.com ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.ikea.com/pl/pl/p/kaerrnocka-lampa-sufitowa-bialy-50599402/"><img src="z_p05.jpg"></a>
+  <div class="opis"><b class="id">p05</b> Lampa sufitowa KÄRRNOCKA, biała (przedpokój + sypialnia)</div>
+  <div class="meta"><span class="cena">59,99 zł</span><span>× 2</span><span>Ø37×13</span><span>= 120 zł</span></div>
+  <div class="link"><a href="https://www.ikea.com/pl/pl/p/kaerrnocka-lampa-sufitowa-bialy-50599402/">IKEA · ikea.com ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.ikea.com/pl/pl/p/komplement-drazek-bialy-30256891/"><img src="z_p06.jpg"></a>
+  <div class="opis"><b class="id">p06</b> Drążek KOMPLEMENT 100 cm, biały (3 korpusy PAX: hol + sypialnia)</div>
+  <div class="meta"><span class="cena">30 zł</span><span>× 3</span><span>100 cm</span><span>= 90 zł</span></div>
+  <div class="link"><a href="https://www.ikea.com/pl/pl/p/komplement-drazek-bialy-30256891/">IKEA · ikea.com ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.ikea.com/pl/pl/p/komplement-polka-bialy-70277957/"><img src="z_p07.jpg"></a>
+  <div class="opis"><b class="id">p07</b> Półka KOMPLEMENT 100×58, biała (2 na korpus PAX)</div>
+  <div class="meta"><span class="cena">60 zł</span><span>× 6</span><span>100×58</span><span>= 360 zł</span></div>
+  <div class="link"><a href="https://www.ikea.com/pl/pl/p/komplement-polka-bialy-70277957/">IKEA · ikea.com ↗</a></div>
+</div></div><h2 class="pokoj">Sypialnia</h2><div class="karty"><div class="karta">
+  <a href="https://www.ikea.com/pl/pl/p/brimnes-rama-lozka-z-szufladami-bialy-luroey-s09902934/"><img src="z_y01.jpg"></a>
+  <div class="opis"><b class="id">y01</b> Rama łóżka BRIMNES z szufladami + dno LURÖY 160×200, biała (1 099 zł z IKEA Family)</div>
+  <div class="meta"><span class="cena">1 199 zł</span><span>× 1</span><span>166×206</span><span>= 1 199 zł</span></div>
+  <div class="link"><a href="https://www.ikea.com/pl/pl/p/brimnes-rama-lozka-z-szufladami-bialy-luroey-s09902934/">IKEA · ikea.com ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.ikea.com/pl/pl/p/vesteroey-materac-sprezyny-kieszeniowe-srednio-twardy-jasnoniebieski-40450623/"><img src="z_y02.jpg"></a>
+  <div class="opis"><b class="id">y02</b> Materac VESTERÖY, sprężyny kieszeniowe, średnio twardy</div>
+  <div class="meta"><span class="cena">799 zł</span><span>× 1</span><span>160×200×20</span><span>= 799 zł</span></div>
+  <div class="link"><a href="https://www.ikea.com/pl/pl/p/vesteroey-materac-sprezyny-kieszeniowe-srednio-twardy-jasnoniebieski-40450623/">IKEA · ikea.com ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.ikea.com/pl/pl/p/brimnes-stolik-nocny-bialy-10234942/"><img src="z_y03.jpg"></a>
+  <div class="opis"><b class="id">y03</b> Stolik nocny BRIMNES, biały (169 zł z IKEA Family)</div>
+  <div class="meta"><span class="cena">199 zł</span><span>× 2</span><span>39×41×53</span><span>= 398 zł</span></div>
+  <div class="link"><a href="https://www.ikea.com/pl/pl/p/brimnes-stolik-nocny-bialy-10234942/">IKEA · ikea.com ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.ikea.com/pl/pl/p/pax-forsand-szafa-bialy-bialy-s79501037/"><img src="z_y04.jpg"></a>
+  <div class="opis"><b class="id">y04</b> Szafa PAX/FORSAND 200, biała</div>
+  <div class="meta"><span class="cena">1 780 zł</span><span>× 1</span><span>200×60×236</span><span>= 1 780 zł</span></div>
+  <div class="link"><a href="https://www.ikea.com/pl/pl/p/pax-forsand-szafa-bialy-bialy-s79501037/">IKEA · ikea.com ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.ikea.com/pl/pl/p/hugad-kombinacja-karniszy-z-mocowaniami-do-sciany-sufitu-z-koncowkami-czarny-s59634076/"><img src="z_y05.jpg"></a>
+  <div class="opis"><b class="id">y05</b> Karnisz HUGAD 120–210 cm, czarny (okno sypialni)</div>
+  <div class="meta"><span class="cena">57,50 zł</span><span>× 1</span><span>120–210</span><span>= 58 zł</span></div>
+  <div class="link"><a href="https://www.ikea.com/pl/pl/p/hugad-kombinacja-karniszy-z-mocowaniami-do-sciany-sufitu-z-koncowkami-czarny-s59634076/">IKEA · ikea.com ↗</a></div>
+</div></div><h2 class="pokoj">Łazienka</h2><div class="karty"><div class="karta">
+  <a href="https://www.castorama.pl/wanna-prostokatna-akrylowa-cersanit-bari-170-x-70-cm-biala/5901771238959_CAPL.prd"><img src="z_l01.jpg"></a>
+  <div class="opis"><b class="id">l01</b> Wanna akrylowa Cersanit Bari 170×70</div>
+  <div class="meta"><span class="cena">598 zł</span><span>× 1</span><span>170×70×44</span><span>= 598 zł</span></div>
+  <div class="link"><a href="https://www.castorama.pl/wanna-prostokatna-akrylowa-cersanit-bari-170-x-70-cm-biala/5901771238959_CAPL.prd">Castorama · castorama.pl ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.castorama.pl/panel-wannowy-prostokatny-170-cm/5908275661412_CAPL.prd"><img src="z_l02.jpg"></a>
+  <div class="opis"><b class="id">l02</b> Panel wannowy prostokątny 170</div>
+  <div class="meta"><span class="cena">328 zł</span><span>× 1</span><span>dł. 170</span><span>= 328 zł</span></div>
+  <div class="link"><a href="https://www.castorama.pl/panel-wannowy-prostokatny-170-cm/5908275661412_CAPL.prd">Castorama · castorama.pl ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.castorama.pl/bateria-wannowa-goodhome-kariya-chrom/5063022701305_CAPL.prd"><img src="z_l03.jpg"></a>
+  <div class="opis"><b class="id">l03</b> Bateria wannowa GoodHome Kariya, chrom</div>
+  <div class="meta"><span class="cena">298 zł</span><span>× 1</span><span>= 298 zł</span></div>
+  <div class="link"><a href="https://www.castorama.pl/bateria-wannowa-goodhome-kariya-chrom/5063022701305_CAPL.prd">Castorama · castorama.pl ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.castorama.pl/zestaw-prysznicowy-goodhome-maza-chrom/5063022512420_CAPL.prd"><img src="z_l04.jpg"></a>
+  <div class="opis"><b class="id">l04</b> Zestaw prysznicowy GoodHome Maza (drążek, słuchawka, wąż)</div>
+  <div class="meta"><span class="cena">89,98 zł</span><span>× 1</span><span>drążek 65</span><span>= 90 zł</span></div>
+  <div class="link"><a href="https://www.castorama.pl/zestaw-prysznicowy-goodhome-maza-chrom/5063022512420_CAPL.prd">Castorama · castorama.pl ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.castorama.pl/parawan-nawannowy-goodhome-calera-85-cm-czarny/5059340248288_CAPL.prd"><img src="z_l05.jpg"></a>
+  <div class="opis"><b class="id">l05</b> Parawan nawannowy GoodHome Calera, czarny</div>
+  <div class="meta"><span class="cena">298 zł</span><span>× 1</span><span>85×140</span><span>= 298 zł</span></div>
+  <div class="link"><a href="https://www.castorama.pl/parawan-nawannowy-goodhome-calera-85-cm-czarny/5059340248288_CAPL.prd">Castorama · castorama.pl ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.ikea.com/pl/pl/p/enhet-tvaellen-szafka-pod-umyw-z-drzwiami-umywalka-bialy-s79613346/"><img src="z_l06.jpg"></a>
+  <div class="opis"><b class="id">l06</b> ENHET/TVÄLLEN szafka z umywalką, biała (płytka 33 cm)</div>
+  <div class="meta"><span class="cena">679 zł</span><span>× 1</span><span>64×33×65</span><span>= 679 zł</span></div>
+  <div class="link"><a href="https://www.ikea.com/pl/pl/p/enhet-tvaellen-szafka-pod-umyw-z-drzwiami-umywalka-bialy-s79613346/">IKEA · ikea.com ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.castorama.pl/bateria-umywalkowa-grohe-start-loop-quickfix-2020-chrom/4005176555732_CAPL.prd"><img src="z_l07.jpg"></a>
+  <div class="opis"><b class="id">l07</b> Bateria umywalkowa Grohe Start Loop, chrom</div>
+  <div class="meta"><span class="cena">258 zł</span><span>× 1</span><span>= 258 zł</span></div>
+  <div class="link"><a href="https://www.castorama.pl/bateria-umywalkowa-grohe-start-loop-quickfix-2020-chrom/4005176555732_CAPL.prd">Castorama · castorama.pl ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.ikea.com/pl/pl/p/nysjoen-polka-z-lustrem-bialy-60470837/"><img src="z_l08.jpg"></a>
+  <div class="opis"><b class="id">l08</b> Półka z lustrem NYSJÖN, biała</div>
+  <div class="meta"><span class="cena">75 zł</span><span>× 1</span><span>50×60</span><span>= 75 zł</span></div>
+  <div class="link"><a href="https://www.ikea.com/pl/pl/p/nysjoen-polka-z-lustrem-bialy-60470837/">IKEA · ikea.com ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.castorama.pl/kompakt-wc-cersanit-taza-z-deska-wolnoopadajaca/5907720657994_CAPL.prd"><img src="z_l09.jpg"></a>
+  <div class="opis"><b class="id">l09</b> Kompakt WC Cersanit Taza z deską wolnoopadającą</div>
+  <div class="meta"><span class="cena">218 zł</span><span>× 1</span><span>= 218 zł</span></div>
+  <div class="link"><a href="https://www.castorama.pl/kompakt-wc-cersanit-taza-z-deska-wolnoopadajaca/5907720657994_CAPL.prd">Castorama · castorama.pl ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.castorama.pl/gres-mrozoodporny-szkliwiony-tanger-60-x-60-cm-light-grey-1-44-m2/5904754163538_CAPL.prd"><img src="z_l10.jpg"></a>
+  <div class="opis"><b class="id">l10</b> Gres Tanger light grey 60×60 (1,44 m²/opak.)</div>
+  <div class="meta"><span class="cena">71,97 zł</span><span>× 4</span><span>60×60</span><span>= 288 zł</span></div>
+  <div class="link"><a href="https://www.castorama.pl/gres-mrozoodporny-szkliwiony-tanger-60-x-60-cm-light-grey-1-44-m2/5904754163538_CAPL.prd">Castorama · castorama.pl ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.castorama.pl/glazura-dobra-30-x-60-cm-white-1-62-m2/5063022639059_CAPL.prd"><img src="z_l11.jpg"></a>
+  <div class="opis"><b class="id">l11</b> Glazura GoodHome Dobra white 30×60 (1,62 m²/opak., ściany do 2 m)</div>
+  <div class="meta"><span class="cena">85,83 zł</span><span>× 12</span><span>30×60</span><span>= 1 030 zł</span></div>
+  <div class="link"><a href="https://www.castorama.pl/glazura-dobra-30-x-60-cm-white-1-62-m2/5063022639059_CAPL.prd">Castorama · castorama.pl ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.castorama.pl/plafon-carthamus-1900-lm-cct-ip44-22-cm/5063022608949_CAPL.prd"><img src="z_l12.jpg"></a>
+  <div class="opis"><b class="id">l12</b> Plafon Carthamus 1900 lm IP44</div>
+  <div class="meta"><span class="cena">39,98 zł</span><span>× 1</span><span>Ø22</span><span>= 40 zł</span></div>
+  <div class="link"><a href="https://www.castorama.pl/plafon-carthamus-1900-lm-cct-ip44-22-cm/5063022608949_CAPL.prd">Castorama · castorama.pl ↗</a></div>
+</div></div><h2 class="pokoj">Wykończenie</h2><div class="karty"><div class="karta">
+  <a href="https://www.castorama.pl/panele-podlogowe-laminowane-wodoodporne-classen-rustic-beige-ac4-2-15-m2/4003992643855_CAPL.prd"><img src="z_w01.jpg"></a>
+  <div class="opis"><b class="id">w01</b> Panele Classen Rustic beige AC4 8 mm, wodoodporne (2,15 m²/opak.)</div>
+  <div class="meta"><span class="cena">96,71 zł</span><span>× 19</span><span>128,5×28</span><span>= 1 837 zł</span></div>
+  <div class="link"><a href="https://www.castorama.pl/panele-podlogowe-laminowane-wodoodporne-classen-rustic-beige-ac4-2-15-m2/4003992643855_CAPL.prd">Castorama · castorama.pl ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.castorama.pl/podklad-podlogowy-pod-panele-laminowane-volden-xps-smart-aquastop-3-mm-10-m2/5063022038319_CAPL.prd"><img src="z_w02.jpg"></a>
+  <div class="opis"><b class="id">w02</b> Podkład Volden XPS Smart Aquastop 3 mm (10 m²)</div>
+  <div class="meta"><span class="cena">74,80 zł</span><span>× 4</span><span>3 mm</span><span>= 299 zł</span></div>
+  <div class="link"><a href="https://www.castorama.pl/podklad-podlogowy-pod-panele-laminowane-volden-xps-smart-aquastop-3-mm-10-m2/5063022038319_CAPL.prd">Castorama · castorama.pl ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.castorama.pl/listwa-przypodlogowa-mdf-krono-original-biala-lk80l/5907555424976_CAPL.prd"><img src="z_w03.jpg"></a>
+  <div class="opis"><b class="id">w03</b> Listwa przypodłogowa MDF Krono LK80L, biała, 2,4 m</div>
+  <div class="meta"><span class="cena">22,98 zł</span><span>× 21</span><span>wys. 8 cm</span><span>= 483 zł</span></div>
+  <div class="link"><a href="https://www.castorama.pl/listwa-przypodlogowa-mdf-krono-original-biala-lk80l/5907555424976_CAPL.prd">Castorama · castorama.pl ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.castorama.pl/drzwi-pelne-opp-klasyk-80-prawe-biale/5063022523914_CAPL.prd"><img src="z_w04.jpg"></a>
+  <div class="opis"><b class="id">w04</b> Drzwi pełne OPP Klasyk 80, białe (sypialnia)</div>
+  <div class="meta"><span class="cena">168 zł</span><span>× 1</span><span>80</span><span>= 168 zł</span></div>
+  <div class="link"><a href="https://www.castorama.pl/drzwi-pelne-opp-klasyk-80-prawe-biale/5063022523914_CAPL.prd">Castorama · castorama.pl ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.castorama.pl/drzwi-z-podcieciem-opp-klasyk-80-prawe-biale/5063022525369_CAPL.prd"><img src="z_w05.jpg"></a>
+  <div class="opis"><b class="id">w05</b> Drzwi z podcięciem OPP Klasyk 80, białe (łazienka)</div>
+  <div class="meta"><span class="cena">208 zł</span><span>× 1</span><span>80</span><span>= 208 zł</span></div>
+  <div class="link"><a href="https://www.castorama.pl/drzwi-z-podcieciem-opp-klasyk-80-prawe-biale/5063022525369_CAPL.prd">Castorama · castorama.pl ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.castorama.pl/baza-oscieznicy-regulowana-classen-100-140-mm-prawa-biala/5063022524331_CAPL.prd"><img src="z_w06.jpg"></a>
+  <div class="opis"><b class="id">w06</b> Baza ościeżnicy regulowanej Classen 100–140 mm, biała</div>
+  <div class="meta"><span class="cena">388 zł</span><span>× 2</span><span>100–140 mm</span><span>= 776 zł</span></div>
+  <div class="link"><a href="https://www.castorama.pl/baza-oscieznicy-regulowana-classen-100-140-mm-prawa-biala/5063022524331_CAPL.prd">Castorama · castorama.pl ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.castorama.pl/belka-oscieznicy-regulowana-classen-100-140-mm-80-biala/5063022525048_CAPL.prd"><img src="z_w07.jpg"></a>
+  <div class="opis"><b class="id">w07</b> Belka ościeżnicy regulowanej Classen 80, biała</div>
+  <div class="meta"><span class="cena">138 zł</span><span>× 2</span><span>80</span><span>= 276 zł</span></div>
+  <div class="link"><a href="https://www.castorama.pl/belka-oscieznicy-regulowana-classen-100-140-mm-80-biala/5063022525048_CAPL.prd">Castorama · castorama.pl ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.castorama.pl/klamka-drzwiowa-metro-72-mm-wc-lakierowana-czarna/5906150392468_CAPL.prd"><img src="z_w08.jpg"></a>
+  <div class="opis"><b class="id">w08</b> Klamka Metro 72 mm, czarna (na klucz + WC)</div>
+  <div class="meta"><span class="cena">19,98 zł</span><span>× 2</span><span>72 mm</span><span>= 40 zł</span></div>
+  <div class="link"><a href="https://www.castorama.pl/klamka-drzwiowa-metro-72-mm-wc-lakierowana-czarna/5906150392468_CAPL.prd">Castorama · castorama.pl ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.castorama.pl/farba-akrylowa-do-wnetrz-dekoral-sciany-i-sufity-snieznobiala-mat-10-l-20-gratis/5904000030492_CAPL.prd"><img src="z_w09.jpg"></a>
+  <div class="opis"><b class="id">w09</b> Farba Dekoral Ściany i Sufity, śnieżnobiała, 12 l</div>
+  <div class="meta"><span class="cena">89,98 zł</span><span>× 3</span><span>12 l</span><span>= 270 zł</span></div>
+  <div class="link"><a href="https://www.castorama.pl/farba-akrylowa-do-wnetrz-dekoral-sciany-i-sufity-snieznobiala-mat-10-l-20-gratis/5904000030492_CAPL.prd">Castorama · castorama.pl ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.castorama.pl/farba-kolorowa-dekoral-lazienka-kuchnia-bialy-2-5-l/5904000019206_CAPL.prd"><img src="z_w10.jpg"></a>
+  <div class="opis"><b class="id">w10</b> Farba Dekoral Łazienka &amp; Kuchnia, biała, 2,5 l</div>
+  <div class="meta"><span class="cena">94,98 zł</span><span>× 2</span><span>2,5 l</span><span>= 190 zł</span></div>
+  <div class="link"><a href="https://www.castorama.pl/farba-kolorowa-dekoral-lazienka-kuchnia-bialy-2-5-l/5904000019206_CAPL.prd">Castorama · castorama.pl ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.castorama.pl/gniazdo-pojedyncze-schneider-electric-sedna-design-elements-z-przeslona-biale/3606481477903_CAPL.prd"><img src="z_w11.jpg"></a>
+  <div class="opis"><b class="id">w11</b> Osprzęt Schneider Sedna Design, biały (~25 punktów)</div>
+  <div class="meta"><span class="cena">~19,36 zł/pkt</span><span>× 25</span><span>= 487 zł</span></div>
+  <div class="link"><a href="https://www.castorama.pl/gniazdo-pojedyncze-schneider-electric-sedna-design-elements-z-przeslona-biale/3606481477903_CAPL.prd">Castorama · castorama.pl ↗</a></div>
+</div></div><h2 class="pokoj">RTV/AGD – przykłady</h2><div class="karty"><div class="karta">
+  <a href="https://mediamarkt.pl/pl/product/_pralka-beko-b1w-630-ww-pl-6kg-1000obr-slim-bialy-1498621.html"><img src="z_a01.jpg"></a>
+  <div class="opis"><b class="id">a01</b> Pralka slim Beko B1W630WWPL, 6 kg, gł. 45<span class="tag">przykład</span></div>
+  <div class="meta"><span class="cena">878 zł</span><span>× 1</span><span>60×45×84</span><span>= 878 zł</span></div>
+  <div class="link"><a href="https://mediamarkt.pl/pl/product/_pralka-beko-b1w-630-ww-pl-6kg-1000obr-slim-bialy-1498621.html">MediaMarkt · mediamarkt.pl ↗</a></div>
+</div><div class="karta">
+  <a href="https://mediamarkt.pl/pl/product/_plyta-indukcyjna-midea-mih740f238k0-czarny-1507907.html"><img src="z_a02.jpg"></a>
+  <div class="opis"><b class="id">a02</b> Płyta indukcyjna Midea MIH740F238K0, 7,4 kW (wymaga przyłącza siłowego)<span class="tag">przykład</span></div>
+  <div class="meta"><span class="cena">549 zł</span><span>× 1</span><span>59×52</span><span>= 549 zł</span></div>
+  <div class="link"><a href="https://mediamarkt.pl/pl/product/_plyta-indukcyjna-midea-mih740f238k0-czarny-1507907.html">MediaMarkt · mediamarkt.pl ↗</a></div>
+</div><div class="karta">
+  <a href="https://mediamarkt.pl/pl/product/_piekarnik-do-zabudowy-midea-mo-655-bk-65l-czarny-1507909.html"><img src="z_a03.jpg"></a>
+  <div class="opis"><b class="id">a03</b> Piekarnik Midea MO 655 BK, 65 l<span class="tag">przykład</span></div>
+  <div class="meta"><span class="cena">699 zł</span><span>× 1</span><span>59,5×57,5×59,5</span><span>= 699 zł</span></div>
+  <div class="link"><a href="https://mediamarkt.pl/pl/product/_piekarnik-do-zabudowy-midea-mo-655-bk-65l-czarny-1507909.html">MediaMarkt · mediamarkt.pl ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.ikea.com/pl/pl/p/lagan-wyciag-montowany-do-sciany-bialy-50401383/"><img src="z_a04.jpg"></a>
+  <div class="opis"><b class="id">a04</b> Okap podszafkowy LAGAN, biały (z filtrem węglowym)<span class="tag">przykład</span></div>
+  <div class="meta"><span class="cena">199 zł</span><span>× 1</span><span>60×51×13</span><span>= 199 zł</span></div>
+  <div class="link"><a href="https://www.ikea.com/pl/pl/p/lagan-wyciag-montowany-do-sciany-bialy-50401383/">IKEA · ikea.com ↗</a></div>
+</div><div class="karta">
+  <a href="https://www.ikea.com/pl/pl/p/nyttig-fil-900-filtr-z-wegla-drzewnego-60401957/"><img src="z_a07.jpg"></a>
+  <div class="opis"><b class="id">a07</b> Filtr węglowy NYTTIG FIL 900 do okapu LAGAN (praca w obiegu zamkniętym)<span class="tag">przykład</span></div>
+  <div class="meta"><span class="cena">99 zł</span><span>× 1</span><span>= 99 zł</span></div>
+  <div class="link"><a href="https://www.ikea.com/pl/pl/p/nyttig-fil-900-filtr-z-wegla-drzewnego-60401957/">IKEA · ikea.com ↗</a></div>
+</div><div class="karta">
+  <a href="https://mediamarkt.pl/pl/product/_chlodziarko-zamrazarka-beko-b1rcso264w-b100-bialy-1505467.html"><img src="z_a05.jpg"></a>
+  <div class="opis"><b class="id">a05</b> Lodówka Beko B1RCSO264W, biała (szer. 54 cm)<span class="tag">przykład</span></div>
+  <div class="meta"><span class="cena">1 198 zł</span><span>× 1</span><span>54×55×177</span><span>= 1 198 zł</span></div>
+  <div class="link"><a href="https://mediamarkt.pl/pl/product/_chlodziarko-zamrazarka-beko-b1rcso264w-b100-bialy-1505467.html">MediaMarkt · mediamarkt.pl ↗</a></div>
+</div><div class="karta">
+  <a href="https://mediamarkt.pl/pl/product/_telewizor-led-kiano-elegance-43-4k-smart-tv-vidaa-hdr10-czarny-1502493.html"><img src="z_a06.jpg"></a>
+  <div class="opis"><b class="id">a06</b> Telewizor KIANO Elegance 43″ 4K<span class="tag">przykład</span></div>
+  <div class="meta"><span class="cena">999 zł</span><span>× 1</span><span>43″</span><span>= 999 zł</span></div>
+  <div class="link"><a href="https://mediamarkt.pl/pl/product/_telewizor-led-kiano-elegance-43-4k-smart-tv-vidaa-hdr10-czarny-1502493.html">MediaMarkt · mediamarkt.pl ↗</a></div>
+</div></div></section>
+<section class="tekst">
+  <h2>Budżet</h2>
+  <table class="tab budzet">
+    <tr><th>grupa</th><th class="r">pozycji</th><th class="r">meble i materiały</th><th class="r">RTV/AGD (przykład)</th></tr><tr><td>Pokój dzienny</td><td class="r">12</td><td class="r">3 142 zł</td><td class="r">–</td></tr><tr><td>Aneks kuchenny i jadalnia</td><td class="r">14</td><td class="r">4 008 zł</td><td class="r">–</td></tr><tr><td>Przedpokój</td><td class="r">7</td><td class="r">1 908 zł</td><td class="r">–</td></tr><tr><td>Sypialnia</td><td class="r">5</td><td class="r">4 234 zł</td><td class="r">–</td></tr><tr><td>Łazienka</td><td class="r">12</td><td class="r">4 200 zł</td><td class="r">–</td></tr><tr><td>Wykończenie</td><td class="r">11</td><td class="r">5 034 zł</td><td class="r">–</td></tr><tr><td>RTV/AGD – przykłady</td><td class="r">7</td><td class="r">–</td><td class="r">4 621 zł</td></tr>
+    <tr class="suma"><td>Razem</td><td class="r">68</td><td class="r">22 525 zł</td><td class="r">4 621 zł</td></tr>
+  </table>
+  <h3>Robocizna – orientacyjnie (Łódź 2026, brutto)</h3>
+  <table class="tab budzet">
+    <tr><th>zakres</th><th>stawka</th><th class="r">koszt</th></tr><tr><td>Panele z podkładem i listwami (~38 m²)</td><td>47,50–80 zł/m²</td><td class="r nw">1 805 zł – 3 040 zł</td></tr><tr><td>Malowanie ścian i sufitów (~150 m²)</td><td>23,60–38 zł/m²</td><td class="r nw">3 540 zł – 5 700 zł</td></tr><tr><td>Glazura i gres w łazience (~23 m²)</td><td>113–182 zł/m²</td><td class="r nw">2 599 zł – 4 140 zł</td></tr><tr><td>Montaż drzwi z ościeżnicą ×2</td><td>379–650 zł/szt.</td><td class="r nw">758 zł – 1 300 zł</td></tr><tr><td>Biały montaż (wanna, WC, umywalka, baterie)</td><td>ryczałt</td><td class="r nw">692 zł – 1 150 zł</td></tr><tr><td>Montaż kuchni IKEA</td><td>ryczałt</td><td class="r nw">650 zł – 1 300 zł</td></tr>
+    <tr class="suma"><td><b>Razem robocizna</b></td><td></td><td class="r nw"><b>10 044 zł – 16 630 zł</b></td></tr>
+  </table>
+  <p class="drobne">Źródła stawek: <a href="https://kb.pl/cenniki/miejskie/remonty-mieszkan/lodz/">kb.pl/cenniki/miejskie/remonty-mieszkan/lod</a> · <a href="https://kb.pl/cenniki/miejskie/remont-lazienki/lodz/">kb.pl/cenniki/miejskie/remont-lazienki/lodz</a> · <a href="https://kb.pl/cenniki/miejskie/montaz-drzwi/lodz/">kb.pl/cenniki/miejskie/montaz-drzwi/lodz/</a> · <a href="https://muratordom.pl/remont-domu/odnawianie-wnetrz/ile-kosztuje-remont-w-2026-roku-cennik-uslug-remontowych-i-budowlanych-aa-p42H-hMDE-yQG5.html">muratordom.pl/remont-domu/odnawianie-wnetrz/ile-kos</a>. Meble IKEA (szafy PAX, łóżko, sofa) do samodzielnego montażu albo usługa IKEA – poza tabelą.</p>
+  <p><b>Całość:</b> 22 525 zł materiały i meble + 4 621 zł RTV/AGD + 10 044 zł–16 630 zł robocizna
+  = <b>37 190 zł – 43 776 zł</b>.</p>
+  <h2 style="margin-top:4mm">Uwagi do sprawdzenia</h2>
+  <ul class="uwagi"><li>Ceny z 12.12.2026, sprawdzone na stronach sklepów – mogą się zmienić. Łóżko BRIMNES i stoliki nocne liczone w cenie zwykłej; z kartą IKEA Family taniej o 160 zł (do 31.12.2026).</li><li>Wymiary z odręcznych kartek: długości pokoi nie sumują się co do centymetra (różnice ok. ±5 cm rozłożone), ściany przyjęte pod kątem prostym. Przed zamówieniem kuchni i szaf PAX zmierzyć na miejscu.</li><li>„Skosy” w modelu to: podciąg 46 cm wzdłuż ściany wschodniej pokoju (spód na 230 cm), pilaster 85 cm przy aneksie i słup 56×27 cm przy balkonie. Szafki górne kończą się na 225 cm, pod podciągiem.</li><li>Aneks: kratka wentylacyjna nad płytą musi zostać odkryta, dlatego nad okapem nie ma szafki. Okap LAGAN pracuje tylko w obiegu zamkniętym z filtrem węglowym – nie wolno go podłączać do kratki.</li><li>Płyta Midea ma 7,4 kW i wymaga przyłącza siłowego. Jeśli go nie ma, trzeba wybrać płytę z ograniczeniem mocy pod zwykłe gniazdo albo zlecić elektrykowi doprowadzenie przewodu.</li><li>Lodówka stoi we wnęce ok. 60 cm między szafką zlewową a pilastrem – szerokość lodówki max ok. 57 cm (przykładowa Beko ma 54 cm).</li><li>Przedpokój: włącznik P5 wypada za bokiem szafy PAX 100. Elektryk przenosi puszkę ok. 10 cm w prawo albo zamiast PAX 100 wchodzi szafa 75 cm.</li><li>Łazienka: wanna 170 cm we wnęce ok. 173 cm – sprawdzić przed zakupem (jeśli mniej, wanna 160×70). Pralka slim 45 cm głębokości mieści się obok WC.</li><li>Drzwi OPP Klasyk 80 w wersji prawej – przed zakupem sprawdzić kierunek otwierania i grubość ścian (ościeżnice regulowane 100–140 mm).</li><li>Zasłony zamiast rolet. Rolety dzień-noc (balkon + okno sypialni) to opcja za ok. 280 zł. Biurka brak – w sypialni się nie mieści; rozkładany stół VIHALS służy też do pracy.</li><li>RTV/AGD to przykłady do budżetu – model wybierzecie sami. Pościel, ręczniki i drobne dekoracje poza budżetem.</li></ul>
+</section></body></html>
